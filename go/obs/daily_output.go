@@ -22,7 +22,7 @@ type DailyOutput struct {
 func (o *DailyOutput) Initialize(w *ecs.World) {
 	o.ticks = ecs.NewResource[globals.Ticks](w)
 	o.output = ecs.NewResource[globals.DailyOutput](w)
-	o.values = make([]float64, 15)
+	o.values = make([]float64, len(o.Header()))
 }
 
 func (o *DailyOutput) Update(w *ecs.World) {}
@@ -44,6 +44,8 @@ func (o *DailyOutput) Header() []string {
 		"MeanAdultWeight_mg",
 		"TotalMapArea_km2",
 		"ColonyDensity_km2",
+		"Day",
+		"TotalAdultQueensEverProduced",
 	}
 }
 
@@ -64,5 +66,7 @@ func (o *DailyOutput) Values(w *ecs.World) []float64 {
 	o.values[12] = d.MeanAdultWeight_mg
 	o.values[13] = d.TotalMapArea_km2
 	o.values[14] = d.ColonyDensity_km2
+	o.values[15] = float64(d.Day)
+	o.values[16] = d.TotalAdultQueensEverProduced
 	return o.values
 }
