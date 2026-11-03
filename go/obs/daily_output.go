@@ -14,14 +14,18 @@ import (
 // reporter.CSV adds its own first column t, which counts its updates from 0 and is therefore ticks - 1 (see
 // globals.Ticks). The column ticks gives the NetLogo day.
 type DailyOutput struct {
-	ticks  ecs.Resource[globals.Ticks]
-	output ecs.Resource[globals.DailyOutput]
-	values []float64
+	ticks    ecs.Resource[globals.Ticks]
+	output   ecs.Resource[globals.DailyOutput]
+	calender ecs.Resource[globals.Calendar]
+	counters ecs.Resource[globals.Counters]
+	values   []float64
 }
 
 func (o *DailyOutput) Initialize(w *ecs.World) {
 	o.ticks = ecs.NewResource[globals.Ticks](w)
 	o.output = ecs.NewResource[globals.DailyOutput](w)
+	o.calender = ecs.NewResource[globals.Calendar](w)
+	o.counters = ecs.NewResource[globals.Counters](w)
 	o.values = make([]float64, len(o.Header()))
 }
 
@@ -66,7 +70,7 @@ func (o *DailyOutput) Values(w *ecs.World) []float64 {
 	o.values[12] = d.MeanAdultWeight_mg
 	o.values[13] = d.TotalMapArea_km2
 	o.values[14] = d.ColonyDensity_km2
-	o.values[15] = float64(d.Day)
-	o.values[16] = d.TotalAdultQueensEverProduced
+	o.values[15] = o.calender.Get().Day
+	o.values[16] = o.counters.Get().TotalAdultQueensEverProduced
 	return o.values
 }
