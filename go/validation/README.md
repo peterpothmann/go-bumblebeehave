@@ -93,7 +93,7 @@ The translation proceeds in steps. Each step is annotated in the NetLogo code, r
 | 7    | year cycle and population:`UpdateSeasonalEventsProc`, `QueensLeavingNestProc`, winter, badgers, Psithyrus, `DieProc` (colonies, badgers), `OutputDailyProc`, `CheckNumbersProc`, crop rotation                                                                                                                                                                                                 | done    | `experiments/step7.xml`: the full model (NetLogo `Go`, gobees `model.Default`) over 3 years (1095 days): colonies, dead and founded colonies, brood, adults, young and hibernating queens, stores, foraging trips, nectar and pollen left in the landscape. `experiments/step7_badgers.xml`: the same with 2 badgers. `experiments/step7_crop.xml`: the same with a crop rotation of two maps (badgers and crop rotation do not run on the example farm). All three: every metric within the NetLogo band on all 1096 days. |
 | 8 | model branches that the example farm does not use, each in its own experiment: individual-based colonies (`COLONIES_IBM`), diploid males (`SexLocus?`), queens without males (`UnlimitedMales?` = false), `WinterMortality?` = false, `MergeHedges?` = false, other `ForagingMortalityModel` values, the limit of hibernating queens (`MaxHibernatingQueens`), several species incl. Psithyrus | done | `experiments/step8_ibm.xml`, `step8_genetics.xml`, `step8_species.xml`, `step8_weather.xml`, `step8_settings.xml`: the full model over 2 years (730 days) with the metrics of step 7 plus a few per experiment (individual-based colonies and bee agents, diploid males, colonies per species and Psithyrus, foraging period, foodsources and removed queens). All five: every metric within the NetLogo band on all 731 days. |
 | 9 | plots: per metric the NetLogo band (5-95 %), the NetLogo median and the gobees median over the days, as images in`validation-report.md` | done | one image per experiment below its table in `validation-report.md` (`plots/<experiment>.png`), drawn by the comparison tests with gonum/plot |
-| 10   | benchmarks: runtime of gobees (CI, benchstat) and of NetLogo against gobees, e.g. for different numbers of initial queens. Not part of the validation, see the README in the repository root                                                                                                                                                                                                   | planned | –                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 10 | run time: NetLogo against gobees on the example farm (6 runs of one year, setup and days timed separately), in pull requests with the label `benchmark`. Not part of the validation, see [go/benchmark/README.md](../benchmark/README.md) | done | – |
 
 ## Files
 
@@ -152,6 +152,14 @@ Notes on the NetLogo command line:
 - NetLogo finds its extensions (`profiler`, `csv`) only if the working directory is its `app` folder. The script changes into it.
 - The classpath must be the one in `app\NetLogo.cfg`. Adding all jars of the folder fails, because `NetLogoLite.jar` contains conflicting classes.
 - With 20 threads, 100 runs of 250 days take about 6 minutes (one run about 17 s).
+
+## Recording the results for gobees-fast
+
+If `VALIDATION_DUMP_DIR` is set to a folder, every comparison test also records the results of its runs there
+(`WriteReport`, `summary.go`): per experiment the quantiles per day, the run summaries (the value at day 0, the
+maximum and the mean of every year) and a description of the experiment. The CI of gobees-fast runs the comparison
+tests of gobees this way and compares the recorded results of gobees and gobees-fast. `summary.go` is the same file
+in both repositories, so that both write the same format. Without the variable nothing changes.
 
 ## Results
 
