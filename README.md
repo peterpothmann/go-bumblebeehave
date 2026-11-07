@@ -10,57 +10,9 @@
 
 </div>
 
-`gobees` is a port of [BEE-STEWARD](https://beehave-model.net/bee-steward-is-published/) ([Twiston-Davies et al. 2021](#ref-twiston-davies2021)) from `NetLogo` to `Go`, built on the [Ark](https://github.com/mlange-42/ark) entity component system. `BEE-STEWARD` is a research and decision support tool for land management that promotes bumblebee populations. It combines the bumblebee population model [Bumble-BEEHAVE](https://beehave-model.net/category/bumblebeehave/) ([Becher et al. 2018](#ref-becher2018)) with the landscape module [BEESCOUT](https://beehave-model.net/category/beescout/) ([Becher et al. 2016](#ref-becher2016)). It simulates colonies of six *Bombus* species and the cuckoo bumblebee *Psithyrus*, from queen emergence through foraging and brood rearing to hibernation, over several years. The bees forage in a nectar and pollen landscape built from maps, with the flowering period of each plant species. Agri-environment schemes, such as flower strips, and crop rotations can be applied to selected fields.
+`gobees` is the bumblebee model [BEE-STEWARD](https://beehave-model.net/bee-steward-is-published/) ([Twiston-Davies et al. 2021](#ref-twiston-davies2021)) translated from NetLogo to Go, built on the [Ark](https://github.com/mlange-42/ark) entity component system. It reproduces the NetLogo model, including its quirks.
 
-All credit for the scientific model, its development, and parameterisation belongs to the original authors and contributors of `BEE-STEWARD` and its component models.
-
-The goal is a faithful translation that preserves the behaviour of the original NetLogo implementation. Any unusual implementation details are documented and retained to maintain consistency with the original model. The goal is a faithful translation: gobees reproduces the NetLogo code, including its quirks, and does not change the model dynamics. Quirks are documented, not fixed
-
-> [!NOTE]
-> gobees is work in progress. The model is translated step by step and does not yet run the full bumblebee life cycle. The steps and their status are listed in [go/validation/README.md](go/validation/README.md#steps-and-their-validation).
-
-A graphical interface for gobees is available in [gobees-ui](https://github.com/peterpothmann/gobees-ui). It shows the landscape, the flowering calendar and the queens of a running simulation, and explains how the model works in a schematic animation.
-
-## Two versions
-
-gobees will come in two versions:
-
-- **This version** stays as close as possible to the NetLogo code: same quirks, same variable and procedure names, same structure. It is meant for users who know BEE-STEWARD in NetLogo and want to move to Go, and who need to trace every result back to the NetLogo code.
-- **An optimized version** (planned, not started yet) will fix the quirks, rename variables, functions and systems, and slim down the model. It is meant for users who learn BEE-STEWARD from scratch, and for applications where performance matters most. Its results will differ from NetLogo wherever a quirk is fixed (to be checked).
-
-If you do not depend on NetLogo, use the optimized version once it is available.
-
-## How the translation works
-
-Each step follows the same order:
-
-1. The NetLogo procedures of the step are annotated in [netlogo/__BEE-STEWARD_RC_ColourVersionMB.nlogo](netlogo/__BEE-STEWARD_RC_ColourVersionMB.nlogo). Annotations change comments only. Every procedure gets a header, and every step inside it gets a code such as `[UCOL-02]`.
-2. Questionable behaviour of the NetLogo code is recorded in [trans/netlogo-findings.md](trans/netlogo-findings.md) and checked in NetLogo.
-3. The step is translated to Go. Every system and function names the codes it translates, and every finding gets a test.
-4. Where possible, gobees is compared with NetLogo (see [Validation](#validation)).
-
-The reference is written in NetLogo 5.3.1.
-
-## Repository layout
-
-
-| Folder         | Content                                                         |
-| -------------- | --------------------------------------------------------------- |
-| `go/model`     | system order of setup and one simulated day                     |
-| `go/sys`       | systems, one per NetLogo procedure                              |
-| `go/comp`      | components of the entities (bees, colonies, foodsources, ...)   |
-| `go/globals`   | global state of the model                                       |
-| `go/params`    | parameters and the reader for NetLogo parameter files           |
-| `go/util`      | functions that mirror NetLogo reporters                         |
-| `go/obs`       | observers of the model output                              |
-| `go/benchmark` | run time of gobees and NetLogo                                  |
-| `go/enum`      | castes, stages and activities as Go constants                   |
-| `netlogo`      | the annotated NetLogo model and its input files                 |
-| `trans`        | findings on the NetLogo code and the validation against NetLogo |
-
-The layout follows [beecs](https://github.com/mlange-42/beecs).
-
-## Usage
+## Quick start
 
 Requires Go 1.26 or later.
 
@@ -69,42 +21,80 @@ cd go
 go run .
 ```
 
-This runs the example farm (`netlogo/_SYSTEM_Example_Farm_Parameters.csv`) for 365 days and prints a short summary.
+This command runs the example farm for 365 days and prints a short summary.
 
-Other scenarios use the NetLogo input files. The parameter file names the species, flower species and habitat files. The map gives the name of the foodsources file (`X.png` → `X_Foodsources.txt`). As in NetLogo, these names are relative to one folder (`--dir`, default `../netlogo`, the folder of the `.nlogo`). The parameter file itself can lie anywhere.
-
-```shell
-go run . -p ../netlogo/_SYSTEM_Sussex1_Parameters.csv -m _SYSTEM_Sussex1.png   # Sussex instead of the example farm
-go run . -p my_Parameters.csv -d path/to/inputs -s 3 --days 730                # own files, seed 3, 2 years
-```
-
-Unlike NetLogo, a missing parameter file is an error. NetLogo loads `_SYSTEM_Parameters.csv` instead.
-
-The daily totals of `OutputDailyProc` (colonies, queens, males, mean weights, ...) and the metrics of the NetLogo experiments in `go/validation/experiments` (eggs, larvae, workers, stores, foraging trips, ...) can be written to a tab-separated file (`obs.DailyOutput`). The CSV reporter of ark-tools adds one row at the end of every tick. Its first column `t` counts from 0, the column `ticks` holds the NetLogo ticks (1 on the first day). The other column names are the NetLogo names: the globals of `OutputDailyProc`, then the names of the reporters in the experiments, then `TotalAdultQueensEverProduced` and `MeanCompetitionPointDate`. gobees-fast compares its steps with gobees on these columns.
-
-```shell
-go run . -o                     # writes go/daily_output.csv
-go run . -f path/to/output.csv  # writes to any path, folders are created
-go run . --help                 # all flags
-```
-
-Tests:
+| Flag | Meaning | Default |
+| --- | --- | --- |
+| `-p PATH` | parameter file | `_SYSTEM_Example_Farm_Parameters.csv` in `-d` |
+| `-m NAME` | map, foodsources are read from `NAME_Foodsources.txt` | `_SYSTEM_Example_Farm.png` |
+| `-d PATH` | folder of the input files | `../netlogo` |
+| `-s N` | random seed, 0 = random | 0 |
+| `--days N` | days to run, 0 = until extinct | 365 |
+| `-o` | write the daily output to `go/daily_output.csv` | off |
+| `-f PATH` | write the daily output to `PATH` | off |
 
 ```shell
-cd go
-go test -timeout 30m ./...   # all tests, incl. the comparison with NetLogo (about 10 minutes)
-go test -short ./...         # without the comparison with NetLogo
+go run . -p ../netlogo/_SYSTEM_Sussex1_Parameters.csv -m _SYSTEM_Sussex1.png   # Sussex landscape
+go run . -p my_Parameters.csv -d path/to/inputs -s 3 --days 730 -o             # own files, seed 3, 2 years, output
+go run . --help                                                                # all flags
 ```
+
+gobees reads the NetLogo input files unchanged. The parameter file names the species, flower species and habitat files. These files and the foodsources file of the map must lie in the `-d` folder. The parameter file can lie anywhere. Unlike NetLogo, gobees stops with an error if the parameter file is missing.
+
+The daily output is a tab-separated file with one row per day. Its columns carry the NetLogo names: the globals of `OutputDailyProc` and the metrics of the validation experiments. The column `ticks` counts the NetLogo ticks (1 on the first day).
+
+A graphical interface is available in [gobees-ui](https://github.com/peterpothmann/gobees-ui).
+
+## What the model does
+
+BEE-STEWARD is a research and decision support tool for land management that promotes bumblebee populations. It combines the population model [Bumble-BEEHAVE](https://beehave-model.net/category/bumblebeehave/) ([Becher et al. 2018](#ref-becher2018)) with the landscape module [BEESCOUT](https://beehave-model.net/category/beescout/) ([Becher et al. 2016](#ref-becher2016)). It simulates colonies of six *Bombus* species and the cuckoo bumblebee *Psithyrus* over several years, from queen emergence through foraging and brood rearing to hibernation. The bees forage in a nectar and pollen landscape built from maps. Flower strips and crop rotations can be applied to selected fields.
+
+All credit for the scientific model belongs to the authors of BEE-STEWARD and its component models.
+
+## Two versions
+
+| Version | For whom |
+| --- | --- |
+| **gobees** (this repository) | users who know BEE-STEWARD in NetLogo and need to trace every result back to the NetLogo code. Same quirks, names and structure as NetLogo 5.3.1. |
+| **[gobees-fast](https://github.com/peterpothmann/gobees-fast)** (in development) | users who learn BEE-STEWARD from scratch or need speed. Quirks fixed, names cleaned up, results may differ from NetLogo. |
 
 ## Validation
 
-Single runs of gobees and NetLogo cannot be compared, because NetLogo's random number sequence cannot be reproduced in Go. Instead, 100 NetLogo runs give quantiles per day for each compared quantity, and a Go test requires the median of 100 gobees runs to lie within the NetLogo 5–95 % band. The NetLogo results are embedded in the repository, so NetLogo does not have to be installed to run the tests.
+gobees runs the full model. Single runs cannot be compared with NetLogo, because the random number sequences differ. Instead, 100 NetLogo runs give a 5–95 % band per day, and the median of 100 gobees runs must lie inside the band on every day. All experiments pass. The NetLogo results are stored in the repository, so NetLogo is not needed to run the tests.
 
-The CI runs all tests on every pull request and on every push to `main`. In a pull request it commits the comparison report [go/validation/validation-report.md](go/validation/validation-report.md), with one plot per experiment, to the branch. Details on the experiments: [go/validation/README.md](go/validation/README.md).
+```shell
+cd go
+go test -short ./...         # unit tests (fast)
+go test -timeout 30m ./...   # including the comparison with NetLogo (about 10 minutes)
+```
 
-## Benchmarks
+Report with plots: [go/validation/validation-report.md](go/validation/validation-report.md). Experiments and translation steps: [go/validation/README.md](go/validation/README.md). Run time against NetLogo: [go/benchmark/README.md](go/benchmark/README.md).
 
-In pull requests with the label `benchmark`, the CI runs the example farm in NetLogo 5.3.1 and in gobees on the same runner, with the same seeds and days, and times the setup and the simulated days of each run. It commits the report [go/benchmark/benchmark-report.md](go/benchmark/benchmark-report.md) to the branch. How the comparison is kept fair: [go/benchmark/README.md](go/benchmark/README.md).
+## How the translation works
+
+1. The NetLogo procedures are annotated in [netlogo/__BEE-STEWARD_RC_ColourVersionMB.nlogo](netlogo/__BEE-STEWARD_RC_ColourVersionMB.nlogo). Every step inside a procedure gets a code such as `[UCOL-02]`.
+2. Questionable NetLogo behaviour is recorded in [trans/netlogo-findings.md](trans/netlogo-findings.md) and checked in NetLogo.
+3. Each procedure is translated to Go. Every Go system names the codes it translates, and every finding gets a test.
+4. gobees is compared with NetLogo (see [Validation](#validation)).
+
+## Repository layout
+
+| Folder | Content |
+| --- | --- |
+| `go/model` | order of the systems in setup and in one day |
+| `go/sys` | systems, one per NetLogo procedure |
+| `go/comp` | components of the entities (bees, colonies, foodsources, ...) |
+| `go/globals` | global state |
+| `go/params` | parameters and the reader for NetLogo parameter files |
+| `go/util` | functions that mirror NetLogo reporters |
+| `go/enum` | castes, stages and activities |
+| `go/obs` | observers of the model output |
+| `go/validation` | comparison with NetLogo |
+| `go/benchmark` | run time of gobees and NetLogo |
+| `netlogo` | the annotated NetLogo model and its input files |
+| `trans` | findings on the NetLogo code |
+
+The layout follows [beecs](https://github.com/mlange-42/beecs).
 
 ## References
 
@@ -116,4 +106,4 @@ In pull requests with the label `benchmark`, the CI runs the example farm in Net
 ## Related projects
 
 - [BEE-STEWARD](https://beehave-model.net/bee-steward-is-published/): the original NetLogo model.
-- [beecs](https://github.com/mlange-42/beecs): the honeybee model [BEEHAVE](https://beehave-model.net/) ([Becher et al. 2014](#ref-becher2014)) translated to Go with Ark. gobees took its layout and several ideas from it. Worth a look.
+- [beecs](https://github.com/mlange-42/beecs): the honeybee model [BEEHAVE](https://beehave-model.net/) ([Becher et al. 2014](#ref-becher2014)) in Go with Ark. gobees took its layout and several ideas from it.
