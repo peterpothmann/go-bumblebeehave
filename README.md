@@ -1,10 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/logo/gobees-logo-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/logo/gobees-logo-light.svg">
-  <img alt="gobees" src="docs/logo/gobees-logo-light.svg" width="560">
-</picture>
+<img alt="gobees" src="docs/logo/gobees-logo-dark.svg" width="560">
 
 [![Tests](https://github.com/peterpothmann/gobees/actions/workflows/tests.yml/badge.svg)](https://github.com/peterpothmann/gobees/actions/workflows/tests.yml)
 
@@ -47,7 +43,7 @@ A graphical interface is available in [gobees-ui](https://github.com/peterpothma
 
 ## What the model does
 
-BEE-STEWARD is a research and decision support tool for land management that promotes bumblebee populations. It combines the population model [Bumble-BEEHAVE](https://beehave-model.net/category/bumblebeehave/) ([Becher et al. 2018](#ref-becher2018)) with the landscape module [BEESCOUT](https://beehave-model.net/category/beescout/) ([Becher et al. 2016](#ref-becher2016)). It simulates colonies of six *Bombus* species and the cuckoo bumblebee *Psithyrus* over several years, from queen emergence through foraging and brood rearing to hibernation. The bees forage in a nectar and pollen landscape built from maps. Flower strips and crop rotations can be applied to selected fields.
+BEE-STEWARD is a research and decision support tool for land management that promotes bumblebee populations. It combines the population model [Bumble-BEEHAVE](https://beehave-model.net/category/bumblebeehave/) ([Becher et al. 2018](#ref-becher2018)) with the landscape module [BEESCOUT](https://beehave-model.net/category/beescout/) ([Becher et al. 2016](#ref-becher2016)). It simulates colonies of six *Bombus* species and the cuckoo bumblebee *Psithyrus* over several years, from queen emergence through foraging and brood rearing to hibernation. The bumblebees forage in a nectar and pollen landscape built from maps. Flower strips and crop rotations can be applied to selected fields.
 
 All credit for the scientific model belongs to the authors of BEE-STEWARD and its component models.
 
