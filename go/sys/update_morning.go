@@ -3,9 +3,9 @@ package sys
 import (
 	"fmt"
 
-	"gobees/globals"
-	"gobees/params"
-	"gobees/util"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/params"
+	"go-bumblebeehave/util"
 
 	"github.com/mlange-42/ark/ecs"
 )

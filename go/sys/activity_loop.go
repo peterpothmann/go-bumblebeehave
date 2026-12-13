@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"math/rand/v2"
 
-	"gobees/comp"
-	"gobees/enum/activity"
-	"gobees/enum/stage"
-	"gobees/globals"
-	"gobees/params"
-	"gobees/util"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/enum/activity"
+	"go-bumblebeehave/enum/stage"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/params"
+	"go-bumblebeehave/util"
 
 	"github.com/mlange-42/ark-tools/resource"
 	"github.com/mlange-42/ark/ecs"

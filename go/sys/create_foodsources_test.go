@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/comp"
-	"gobees/globals"
-	"gobees/internal/examplefiles"
-	"gobees/params"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/internal/examplefiles"
+	"go-bumblebeehave/params"
 
 	"github.com/mlange-42/ark-tools/app"
 	"github.com/mlange-42/ark/ecs"
@@ -295,7 +295,7 @@ func TestCreateFoodsourcesExampleFarm(t *testing.T) {
 			t.Errorf("TotalFoodSources %d, counted %d", landscape.TotalFoodSources, n)
 		}
 	}
-	// Finding 21 (see trans/netlogo-findings.md#finding-21): NetLogo gave 36 masterpatches after Setup. gobees gives 36 with every seed: the random
+	// Finding 21 (see trans/netlogo-findings.md#finding-21): NetLogo gave 36 masterpatches after Setup. go-Bumble-BEEHAVE gives 36 with every seed: the random
 	// hedge merge order does not change the number for the example farm.
 	if counts[36] != 20 {
 		t.Errorf("masterpatches over 20 seeds: %v, want always 36 as in NetLogo", counts)

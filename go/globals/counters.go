@@ -1,7 +1,7 @@
 package globals
 
 import (
-	"gobees/comp"
+	"go-bumblebeehave/comp"
 
 	"github.com/mlange-42/ark/ecs"
 )

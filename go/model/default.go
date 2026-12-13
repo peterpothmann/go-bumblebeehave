@@ -1,15 +1,15 @@
 package model
 
 import (
-	"gobees/globals"
-	"gobees/params"
-	"gobees/sys"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/params"
+	"go-bumblebeehave/sys"
 
 	"github.com/mlange-42/ark-tools/app"
 	"github.com/mlange-42/ark/ecs"
 )
 
-// Default sets up the default gobees model.
+// Default sets up the default go-Bumble-BEEHAVE model.
 //
 // The system order mirrors the NetLogo procedures SetupWithoutClearingProc (initialisation) and Go.
 // Codes in brackets refer to the annotations in the NetLogo code, e.g. [GO-04].

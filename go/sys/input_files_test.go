@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/internal/examplefiles"
-	"gobees/params"
+	"go-bumblebeehave/internal/examplefiles"
+	"go-bumblebeehave/params"
 )
 
 // Tests of the readers for the step-2 input files, with the complete example files (examplefiles).

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"math"
 
-	"gobees/comp"
-	"gobees/params"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/params"
 )
 
 // Threshold types and situations of ThresholdLevelREP [THR], as the NetLogo strings.

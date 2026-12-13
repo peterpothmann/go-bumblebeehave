@@ -18,13 +18,13 @@ const ReportEnv = "VALIDATION_REPORT"
 
 // ReportRow is the comparison of one metric.
 type ReportRow struct {
-	Metric  string
-	Steps   int       // number of compared days (steps), e.g. 365 for days 0 to 364
-	Within  int       // days on which the gobees median is within the NetLogo 5-95 % band of the same day
-	Step    int       // step shown in the report (all Steps are compared)
-	Gobees  float64   // gobees median at Step
-	NetLogo Quantiles // NetLogo quantiles at Step
-	// Medians and Bands hold the gobees median and the NetLogo quantiles of every compared day, from day 0 on.
+	Metric          string
+	Steps           int       // number of compared days (steps), e.g. 365 for days 0 to 364
+	Within          int       // days on which the go-Bumble-BEEHAVE median is within the NetLogo 5-95 % band of the same day
+	Step            int       // step shown in the report (all Steps are compared)
+	GoBumblebeehave float64   // go-Bumble-BEEHAVE median at Step
+	NetLogo         Quantiles // NetLogo quantiles at Step
+	// Medians and Bands hold the go-Bumble-BEEHAVE median and the NetLogo quantiles of every compared day, from day 0 on.
 	// They are drawn in the plot of the section. A row with fewer than 2 days gets no panel.
 	Medians []float64
 	Bands   []Quantiles
@@ -50,8 +50,8 @@ type Section struct {
 	Values Values
 }
 
-// Meta describes a recorded experiment, in the format of gobees-fast (its go/validation/cmd/report compares the
-// recorded results of gobees and gobees-fast).
+// Meta describes a recorded experiment, in the format of go-Bumble-BEEHAVE-fast (its go/validation/cmd/report compares the
+// recorded results of go-Bumble-BEEHAVE and go-Bumble-BEEHAVE-fast).
 type Meta struct {
 	Order       string
 	Step        string
@@ -93,7 +93,7 @@ func record(s Section) error {
 const (
 	reportHeader = "# Comparison with NetLogo\n\n" +
 		"Every metric is checked on each day of its experiment (unless the description says otherwise): the median " +
-		"of the gobees runs on a day must lie within the 5-95 % band of the NetLogo runs on the same day. \"Days " +
+		"of the go-Bumble-BEEHAVE runs on a day must lie within the 5-95 % band of the NetLogo runs on the same day. \"Days " +
 		"inside the band\" counts the days that pass. A metric passes (✅) only if all days pass. The last three " +
 		"columns show the values of one example day. Details: go/validation/README.md.\n\n"
 	sectionMarker = "<!-- section " // followed by the order, "|", the step heading and " -->"
@@ -154,7 +154,7 @@ func renderSection(s Section, plotFile string) string {
 		fmt.Fprintf(&b, "### %s\n\n", s.Title)
 	}
 	fmt.Fprintf(&b, "%s\n\n%d runs each.\n\n", s.Description, s.Runs)
-	b.WriteString("| | Metric | Days inside the band | Example day | gobees median | NetLogo median [5-95 %] |\n" +
+	b.WriteString("| | Metric | Days inside the band | Example day | go-Bumble-BEEHAVE median | NetLogo median [5-95 %] |\n" +
 		"| --- | --- | --- | ---: | ---: | --- |\n")
 	for _, r := range s.Rows {
 		mark := "✅"
@@ -162,7 +162,7 @@ func renderSection(s Section, plotFile string) string {
 			mark = "❌"
 		}
 		fmt.Fprintf(&b, "| %s | %s | %d of %d days | %d | %.6g | %.6g [%.6g, %.6g] |\n",
-			mark, r.Metric, r.Within, r.Steps, r.Step, r.Gobees, r.NetLogo.Q50, r.NetLogo.Q05, r.NetLogo.Q95)
+			mark, r.Metric, r.Within, r.Steps, r.Step, r.GoBumblebeehave, r.NetLogo.Q50, r.NetLogo.Q05, r.NetLogo.Q95)
 	}
 	b.WriteString("\n")
 	if plotFile != "" {

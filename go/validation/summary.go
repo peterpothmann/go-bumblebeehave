@@ -11,8 +11,8 @@ import (
 )
 
 // DumpEnv is the environment variable with a folder. If it is set, every comparison test writes the results of its
-// runs there (WriteDump). The CI of gobees-fast collects them from gobees and compares them with gobees-fast.
-// Keep this file the same as go/validation/summary.go of gobees-fast: both write the same format.
+// runs there (WriteDump). The CI of go-Bumble-BEEHAVE-fast collects them from go-Bumble-BEEHAVE and compares them with go-Bumble-BEEHAVE-fast.
+// Keep this file the same as go/validation/summary.go of go-Bumble-BEEHAVE-fast: both write the same format.
 const DumpEnv = "VALIDATION_DUMP_DIR"
 
 // DaysPerYear is the length of a period of the run summaries.

@@ -4,10 +4,10 @@ import (
 	"slices"
 	"testing"
 
-	"gobees/comp"
-	"gobees/enum/caste"
-	"gobees/globals"
-	"gobees/validation"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/enum/caste"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/validation"
 
 	"github.com/mlange-42/ark/ecs"
 )

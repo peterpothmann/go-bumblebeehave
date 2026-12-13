@@ -1,6 +1,6 @@
 package validation
 
-// Keep this file the same as go/validation/summary_test.go of gobees-fast.
+// Keep this file the same as go/validation/summary_test.go of go-Bumble-BEEHAVE-fast.
 
 import (
 	"os"

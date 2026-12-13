@@ -9,10 +9,10 @@ import (
 	"slices"
 	"strings"
 
-	"gobees/comp"
-	"gobees/globals"
-	"gobees/params"
-	"gobees/util"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/params"
+	"go-bumblebeehave/util"
 
 	"github.com/mlange-42/ark-tools/resource"
 	"github.com/mlange-42/ark/ecs"

@@ -1,5 +1,5 @@
-// Package benchmark compares the run time of gobees with NetLogo on the example farm. NetLogo runs the experiment
-// netlogo.xml (run_netlogo.sh), gobees runs the same seeds and days, and the report shows both. See README.md.
+// Package benchmark compares the run time of go-Bumble-BEEHAVE with NetLogo on the example farm. NetLogo runs the experiment
+// netlogo.xml (run_netlogo.sh), go-Bumble-BEEHAVE runs the same seeds and days, and the report shows both. See README.md.
 package benchmark
 
 import (
@@ -8,10 +8,10 @@ import (
 	"sync"
 	"time"
 
-	"gobees/globals"
-	"gobees/internal/examplefiles"
-	"gobees/model"
-	"gobees/params"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/internal/examplefiles"
+	"go-bumblebeehave/model"
+	"go-bumblebeehave/params"
 
 	"github.com/mlange-42/ark/ecs"
 )
@@ -31,14 +31,14 @@ type Run struct {
 // settings [INIT-04].
 const parameterFile = "_SYSTEM_Example_Farm_Parameters.csv"
 
-// RunGobees runs the example farm once per seed for the given number of days, with threads runs at the same time.
+// RunGoBumblebeehave runs the example farm once per seed for the given number of days, with threads runs at the same time.
 // The runs get the run numbers 1, 2, ... in the order of the seeds. As in netlogo.xml, StopExtinct? is false, so
 // that every run simulates all days.
 //
 // The input files are written to a temporary directory before the runs. The timed setup reads them from there,
 // including the parameter file, as NetLogo's Setup does.
-func RunGobees(seeds []float64, days, threads int) ([]Run, error) {
-	dir, err := os.MkdirTemp("", "gobees-benchmark")
+func RunGoBumblebeehave(seeds []float64, days, threads int) ([]Run, error) {
+	dir, err := os.MkdirTemp("", "go-bumblebeehave-benchmark")
 	if err != nil {
 		return nil, err
 	}
@@ -63,7 +63,7 @@ func RunGobees(seeds []float64, days, threads int) ([]Run, error) {
 	for range threads {
 		wg.Go(func() {
 			for i := range next {
-				runs[i], errs[i] = runGobees(dir, seeds[i], days)
+				runs[i], errs[i] = runGoBumblebeehave(dir, seeds[i], days)
 				runs[i].Number = i + 1
 			}
 		})
@@ -81,8 +81,8 @@ func RunGobees(seeds []float64, days, threads int) ([]Run, error) {
 	return runs, nil
 }
 
-// runGobees runs the example farm once, with the input files in dir.
-func runGobees(dir string, seed float64, days int) (Run, error) {
+// runGoBumblebeehave runs the example farm once, with the input files in dir.
+func runGoBumblebeehave(dir string, seed float64, days int) (Run, error) {
 	start := time.Now()
 	file, err := params.ReadParameterFile(filepath.Join(dir, parameterFile))
 	if err != nil {

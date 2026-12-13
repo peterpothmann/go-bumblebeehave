@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/comp"
-	"gobees/internal/examplefiles"
-	"gobees/params"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/internal/examplefiles"
+	"go-bumblebeehave/params"
 )
 
 // terrestris returns B_terrestris as read from the example species file.

@@ -6,12 +6,12 @@ import (
 	"math/rand/v2"
 	"slices"
 
-	"gobees/comp"
-	"gobees/enum/activity"
-	"gobees/enum/caste"
-	"gobees/globals"
-	"gobees/params"
-	"gobees/util"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/enum/activity"
+	"go-bumblebeehave/enum/caste"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/params"
+	"go-bumblebeehave/util"
 
 	"github.com/mlange-42/ark-tools/resource"
 	"github.com/mlange-42/ark/ecs"

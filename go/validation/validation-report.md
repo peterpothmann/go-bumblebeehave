@@ -1,6 +1,6 @@
 # Comparison with NetLogo
 
-Every metric is checked on each day of its experiment (unless the description says otherwise): the median of the gobees runs on a day must lie within the 5-95 % band of the NetLogo runs on the same day. "Days inside the band" counts the days that pass. A metric passes (✅) only if all days pass. The last three columns show the values of one example day. Details: go/validation/README.md.
+Every metric is checked on each day of its experiment (unless the description says otherwise): the median of the go-Bumble-BEEHAVE runs on a day must lie within the 5-95 % band of the NetLogo runs on the same day. "Days inside the band" counts the days that pass. A metric passes (✅) only if all days pass. The last three columns show the values of one example day. Details: go/validation/README.md.
 
 ## Steps 1 to 3: colony foundation in year 1
 
@@ -9,7 +9,7 @@ Experiment `go/validation/experiments/step3.xml`: example farm, 500 B. terrestri
 
 100 runs each.
 
-| | Metric | Days inside the band | Example day | gobees median | NetLogo median [5-95 %] |
+| | Metric | Days inside the band | Example day | go-Bumble-BEEHAVE median | NetLogo median [5-95 %] |
 | --- | --- | --- | ---: | ---: | --- |
 | ✅ | foodsources | 1 of 1 days | 0 | 200 | 200 [200, 200] |
 | ✅ | masterpatches | 1 of 1 days | 0 | 36 | 36 [36, 36] |
@@ -23,7 +23,7 @@ Experiment `go/validation/experiments/step3.xml`: example farm, 500 B. terrestri
 
 ![Plots of the metrics over the days](plots/step3.png)
 
-Blue: NetLogo median and 5-95 % band, orange: gobees median, x axis: day.
+Blue: NetLogo median and 5-95 % band, orange: go-Bumble-BEEHAVE median, x axis: day.
 
 ## Step 4a: morning routine
 
@@ -32,7 +32,7 @@ Experiment `go/validation/experiments/step4a.xml`: example farm, 400 days. Day o
 
 100 runs each.
 
-| | Metric | Days inside the band | Example day | gobees median | NetLogo median [5-95 %] |
+| | Metric | Days inside the band | Example day | go-Bumble-BEEHAVE median | NetLogo median [5-95 %] |
 | --- | --- | --- | ---: | ---: | --- |
 | ✅ | day | 401 of 401 days | 400 | 35 | 35 [35, 35] |
 | ✅ | nectar_l | 401 of 401 days | 400 | 0.0112685 | 0.0112685 [0.0112685, 0.0112685] |
@@ -40,16 +40,16 @@ Experiment `go/validation/experiments/step4a.xml`: example farm, 400 days. Day o
 
 ![Plots of the metrics over the days](plots/step4a.png)
 
-Blue: NetLogo median and 5-95 % band, orange: gobees median, x axis: day.
+Blue: NetLogo median and 5-95 % band, orange: go-Bumble-BEEHAVE median, x axis: day.
 
 ## Steps 4b to 6: colony dynamics in year 1
 
 <!-- section 06|Steps 4b to 6: colony dynamics in year 1 -->
-Experiment `go/validation/experiments/step6.xml`: example farm, 500 B. terrestris queens, 364 days, with brood, the daily activity queue and foraging. Both models run without QueensLeavingNestProc and UpdateSeasonalEventsProc (step 7). Compared at every step: the gobees median must lie in the NetLogo 5-95 % band. The table shows day 150, the middle of the colony season.
+Experiment `go/validation/experiments/step6.xml`: example farm, 500 B. terrestris queens, 364 days, with brood, the daily activity queue and foraging. Both models run without QueensLeavingNestProc and UpdateSeasonalEventsProc (step 7). Compared at every step: the go-Bumble-BEEHAVE median must lie in the NetLogo 5-95 % band. The table shows day 150, the middle of the colony season.
 
 100 runs each.
 
-| | Metric | Days inside the band | Example day | gobees median | NetLogo median [5-95 %] |
+| | Metric | Days inside the band | Example day | go-Bumble-BEEHAVE median | NetLogo median [5-95 %] |
 | --- | --- | --- | ---: | ---: | --- |
 | ✅ | colonies | 365 of 365 days | 150 | 33 | 32.5 [25.95, 41] |
 | ✅ | dead_colonies | 365 of 365 days | 150 | 99 | 101 [87.85, 116.05] |
@@ -69,18 +69,18 @@ Experiment `go/validation/experiments/step6.xml`: example farm, 500 B. terrestri
 
 ![Plots of the metrics over the days](plots/step6.png)
 
-Blue: NetLogo median and 5-95 % band, orange: gobees median, x axis: day.
+Blue: NetLogo median and 5-95 % band, orange: go-Bumble-BEEHAVE median, x axis: day.
 
 ## Step 7: the year cycle
 
 <!-- section 07.1|Step 7: the year cycle -->
 ### Example farm, 3 years
 
-Experiment `go/validation/experiments/step7.xml`: example farm, 500 B. terrestris queens, 1095 days, the full model (NetLogo `Go`, gobees `model.Default`) with the year cycle: young queens leave the nest and hibernate, the season ends, the queens emerge again. Both run with StopExtinct? = false. Compared at every step: the gobees median must lie in the NetLogo 5-95 % band. The table shows day 515 (day 150 of year 2).
+Experiment `go/validation/experiments/step7.xml`: example farm, 500 B. terrestris queens, 1095 days, the full model (NetLogo `Go`, go-Bumble-BEEHAVE `model.Default`) with the year cycle: young queens leave the nest and hibernate, the season ends, the queens emerge again. Both run with StopExtinct? = false. Compared at every step: the go-Bumble-BEEHAVE median must lie in the NetLogo 5-95 % band. The table shows day 515 (day 150 of year 2).
 
 100 runs each.
 
-| | Metric | Days inside the band | Example day | gobees median | NetLogo median [5-95 %] |
+| | Metric | Days inside the band | Example day | go-Bumble-BEEHAVE median | NetLogo median [5-95 %] |
 | --- | --- | --- | ---: | ---: | --- |
 | ✅ | colonies | 1096 of 1096 days | 515 | 25 | 26 [14, 40.15] |
 | ✅ | dead_colonies | 1096 of 1096 days | 515 | 215 | 214.5 [169.55, 269.4] |
@@ -100,16 +100,16 @@ Experiment `go/validation/experiments/step7.xml`: example farm, 500 B. terrestri
 
 ![Plots of the metrics over the days](plots/step7.png)
 
-Blue: NetLogo median and 5-95 % band, orange: gobees median, x axis: day.
+Blue: NetLogo median and 5-95 % band, orange: go-Bumble-BEEHAVE median, x axis: day.
 
 <!-- section 07.2|Step 7: the year cycle -->
 ### Badgers
 
-Experiment `go/validation/experiments/step7_badgers.xml`: as step 7 (example farm, 1095 days, full model), with 2 badgers (N_Badgers = 2). They live on the two Scrub patches of the example farm and dig up each colony within 735 m with p = 0.019 per day. Both run with StopExtinct? = false. Compared at every step: the gobees median must lie in the NetLogo 5-95 % band. The table shows day 515 (day 150 of year 2).
+Experiment `go/validation/experiments/step7_badgers.xml`: as step 7 (example farm, 1095 days, full model), with 2 badgers (N_Badgers = 2). They live on the two Scrub patches of the example farm and dig up each colony within 735 m with p = 0.019 per day. Both run with StopExtinct? = false. Compared at every step: the go-Bumble-BEEHAVE median must lie in the NetLogo 5-95 % band. The table shows day 515 (day 150 of year 2).
 
 100 runs each.
 
-| | Metric | Days inside the band | Example day | gobees median | NetLogo median [5-95 %] |
+| | Metric | Days inside the band | Example day | go-Bumble-BEEHAVE median | NetLogo median [5-95 %] |
 | --- | --- | --- | ---: | ---: | --- |
 | ✅ | colonies | 1096 of 1096 days | 515 | 5 | 5 [0, 16.05] |
 | ✅ | dead_colonies | 1096 of 1096 days | 515 | 165.5 | 167 [133.95, 209] |
@@ -130,16 +130,16 @@ Experiment `go/validation/experiments/step7_badgers.xml`: as step 7 (example far
 
 ![Plots of the metrics over the days](plots/step7_badgers.png)
 
-Blue: NetLogo median and 5-95 % band, orange: gobees median, x axis: day.
+Blue: NetLogo median and 5-95 % band, orange: go-Bumble-BEEHAVE median, x axis: day.
 
 <!-- section 07.3|Step 7: the year cycle -->
 ### Crop rotation
 
-Experiment `go/validation/experiments/step7_crop.xml`: as step 7 (example farm, 1095 days, full model), with a crop rotation of two maps. On Day 365 the landscape is replaced: year 2 runs on `Example_Farm_PlotTest_Foodsources.txt` (36 flower patches), year 3 on the example farm again. Both run with StopExtinct? = false. Compared at every step: the gobees median must lie in the NetLogo 5-95 % band. The table shows day 515 (day 150 of year 2, on the second map).
+Experiment `go/validation/experiments/step7_crop.xml`: as step 7 (example farm, 1095 days, full model), with a crop rotation of two maps. On Day 365 the landscape is replaced: year 2 runs on `Example_Farm_PlotTest_Foodsources.txt` (36 flower patches), year 3 on the example farm again. Both run with StopExtinct? = false. Compared at every step: the go-Bumble-BEEHAVE median must lie in the NetLogo 5-95 % band. The table shows day 515 (day 150 of year 2, on the second map).
 
 100 runs each.
 
-| | Metric | Days inside the band | Example day | gobees median | NetLogo median [5-95 %] |
+| | Metric | Days inside the band | Example day | go-Bumble-BEEHAVE median | NetLogo median [5-95 %] |
 | --- | --- | --- | ---: | ---: | --- |
 | ✅ | colonies | 1096 of 1096 days | 515 | 25 | 26 [13.95, 40.05] |
 | ✅ | dead_colonies | 1096 of 1096 days | 515 | 212.5 | 217 [174.85, 269.2] |
@@ -160,7 +160,7 @@ Experiment `go/validation/experiments/step7_crop.xml`: as step 7 (example farm, 
 
 ![Plots of the metrics over the days](plots/step7_crop.png)
 
-Blue: NetLogo median and 5-95 % band, orange: gobees median, x axis: day.
+Blue: NetLogo median and 5-95 % band, orange: go-Bumble-BEEHAVE median, x axis: day.
 
 ## Step 8: model branches the example farm does not use
 
@@ -171,7 +171,7 @@ Experiment `go/validation/experiments/step8_ibm.xml`: example farm, full model, 
 
 100 runs each.
 
-| | Metric | Days inside the band | Example day | gobees median | NetLogo median [5-95 %] |
+| | Metric | Days inside the band | Example day | go-Bumble-BEEHAVE median | NetLogo median [5-95 %] |
 | --- | --- | --- | ---: | ---: | --- |
 | ✅ | colonies | 731 of 731 days | 150 | 34 | 34.5 [27, 44.05] |
 | ✅ | dead_colonies | 731 of 731 days | 150 | 98 | 99 [85.9, 113.1] |
@@ -193,7 +193,7 @@ Experiment `go/validation/experiments/step8_ibm.xml`: example farm, full model, 
 
 ![Plots of the metrics over the days](plots/step8_ibm.png)
 
-Blue: NetLogo median and 5-95 % band, orange: gobees median, x axis: day.
+Blue: NetLogo median and 5-95 % band, orange: go-Bumble-BEEHAVE median, x axis: day.
 
 <!-- section 08.2|Step 8: model branches the example farm does not use -->
 ### Genetics
@@ -202,7 +202,7 @@ Experiment `go/validation/experiments/step8_genetics.xml`: example farm, full mo
 
 100 runs each.
 
-| | Metric | Days inside the band | Example day | gobees median | NetLogo median [5-95 %] |
+| | Metric | Days inside the band | Example day | go-Bumble-BEEHAVE median | NetLogo median [5-95 %] |
 | --- | --- | --- | ---: | ---: | --- |
 | ✅ | colonies | 731 of 731 days | 150 | 33 | 34 [25, 42.05] |
 | ✅ | dead_colonies | 731 of 731 days | 150 | 98 | 100 [86, 115] |
@@ -223,7 +223,7 @@ Experiment `go/validation/experiments/step8_genetics.xml`: example farm, full mo
 
 ![Plots of the metrics over the days](plots/step8_genetics.png)
 
-Blue: NetLogo median and 5-95 % band, orange: gobees median, x axis: day.
+Blue: NetLogo median and 5-95 % band, orange: go-Bumble-BEEHAVE median, x axis: day.
 
 <!-- section 08.3|Step 8: model branches the example farm does not use -->
 ### Several species
@@ -232,7 +232,7 @@ Experiment `go/validation/experiments/step8_species.xml`: example farm, full mod
 
 100 runs each.
 
-| | Metric | Days inside the band | Example day | gobees median | NetLogo median [5-95 %] |
+| | Metric | Days inside the band | Example day | go-Bumble-BEEHAVE median | NetLogo median [5-95 %] |
 | --- | --- | --- | ---: | ---: | --- |
 | ✅ | colonies | 731 of 731 days | 150 | 88 | 91 [72.95, 104.05] |
 | ✅ | dead_colonies | 731 of 731 days | 150 | 125 | 127 [109, 140.1] |
@@ -259,7 +259,7 @@ Experiment `go/validation/experiments/step8_species.xml`: example farm, full mod
 
 ![Plots of the metrics over the days](plots/step8_species.png)
 
-Blue: NetLogo median and 5-95 % band, orange: gobees median, x axis: day.
+Blue: NetLogo median and 5-95 % band, orange: go-Bumble-BEEHAVE median, x axis: day.
 
 <!-- section 08.4|Step 8: model branches the example farm does not use -->
 ### Weather and foraging mortality
@@ -268,7 +268,7 @@ Experiment `go/validation/experiments/step8_weather.xml`: example farm, full mod
 
 100 runs each.
 
-| | Metric | Days inside the band | Example day | gobees median | NetLogo median [5-95 %] |
+| | Metric | Days inside the band | Example day | go-Bumble-BEEHAVE median | NetLogo median [5-95 %] |
 | --- | --- | --- | ---: | ---: | --- |
 | ✅ | colonies | 731 of 731 days | 150 | 70 | 71 [53, 86.15] |
 | ✅ | dead_colonies | 731 of 731 days | 150 | 157 | 161 [137, 180.1] |
@@ -289,7 +289,7 @@ Experiment `go/validation/experiments/step8_weather.xml`: example farm, full mod
 
 ![Plots of the metrics over the days](plots/step8_weather.png)
 
-Blue: NetLogo median and 5-95 % band, orange: gobees median, x axis: day.
+Blue: NetLogo median and 5-95 % band, orange: go-Bumble-BEEHAVE median, x axis: day.
 
 <!-- section 08.5|Step 8: model branches the example farm does not use -->
 ### Other settings
@@ -298,7 +298,7 @@ Experiment `go/validation/experiments/step8_settings.xml`: example farm, full mo
 
 100 runs each.
 
-| | Metric | Days inside the band | Example day | gobees median | NetLogo median [5-95 %] |
+| | Metric | Days inside the band | Example day | go-Bumble-BEEHAVE median | NetLogo median [5-95 %] |
 | --- | --- | --- | ---: | ---: | --- |
 | ✅ | colonies | 731 of 731 days | 150 | 6 | 7 [3, 10.05] |
 | ✅ | dead_colonies | 731 of 731 days | 150 | 76 | 77 [67, 86] |
@@ -320,5 +320,5 @@ Experiment `go/validation/experiments/step8_settings.xml`: example farm, full mo
 
 ![Plots of the metrics over the days](plots/step8_settings.png)
 
-Blue: NetLogo median and 5-95 % band, orange: gobees median, x axis: day.
+Blue: NetLogo median and 5-95 % band, orange: go-Bumble-BEEHAVE median, x axis: day.
 

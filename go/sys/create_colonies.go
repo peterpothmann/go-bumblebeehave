@@ -3,11 +3,11 @@ package sys
 import (
 	"math/rand/v2"
 
-	"gobees/comp"
-	"gobees/enum/activity"
-	"gobees/globals"
-	"gobees/params"
-	"gobees/util"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/enum/activity"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/params"
+	"go-bumblebeehave/util"
 
 	"github.com/mlange-42/ark/ecs"
 )

@@ -4,9 +4,9 @@ import (
 	"slices"
 	"testing"
 
-	"gobees/comp"
-	"gobees/params"
-	"gobees/validation"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/params"
+	"go-bumblebeehave/validation"
 
 	"github.com/mlange-42/ark/ecs"
 )
@@ -26,7 +26,7 @@ func step7BadgersMetrics(w *ecs.World) map[string]float64 {
 
 func TestValidationStep7BadgersAgainstNetLogo(t *testing.T) {
 	// Experiment go/validation/experiments/step7_badgers.xml: as step 7, with 2 badgers. NetLogo reads a parameter
-	// file with N_Badgers = 2 (otherwise the example farm file), gobees sets the value.
+	// file with N_Badgers = 2 (otherwise the example farm file), go-Bumble-BEEHAVE sets the value.
 	compareWithNetLogo(t, netLogoComparison{
 		reference:  validation.NetLogoStep7Badgers,
 		order:      "07.2",
@@ -36,7 +36,7 @@ func TestValidationStep7BadgersAgainstNetLogo(t *testing.T) {
 		description: "Experiment `go/validation/experiments/step7_badgers.xml`: as step 7 (example farm, 1095 days, " +
 			"full model), with 2 badgers (N_Badgers = 2). They live on the two Scrub patches of the example farm and dig " +
 			"up each colony within 735 m with p = 0.019 per day. Both run with StopExtinct? = false. Compared at " +
-			"every step: the gobees median must lie in the NetLogo 5-95 % band. The table shows day 515 (day 150 of " +
+			"every step: the go-Bumble-BEEHAVE median must lie in the NetLogo 5-95 % band. The table shows day 515 (day 150 of " +
 			"year 2).",
 		metrics:   append(slices.Clone(step7MetricNames), "badgers"),
 		steps:     1095,
@@ -58,7 +58,7 @@ func step7CropMetrics(w *ecs.World) map[string]float64 {
 
 func TestValidationStep7CropRotationAgainstNetLogo(t *testing.T) {
 	// Experiment go/validation/experiments/step7_crop.xml: as step 7, with a crop rotation of two maps. NetLogo sets
-	// CropRotationList after Setup, gobees sets CropRotationListAsString, which gives the same list [PAR-07].
+	// CropRotationList after Setup, go-Bumble-BEEHAVE sets CropRotationListAsString, which gives the same list [PAR-07].
 	compareWithNetLogo(t, netLogoComparison{
 		reference:  validation.NetLogoStep7Crop,
 		order:      "07.3",
@@ -68,7 +68,7 @@ func TestValidationStep7CropRotationAgainstNetLogo(t *testing.T) {
 		description: "Experiment `go/validation/experiments/step7_crop.xml`: as step 7 (example farm, 1095 days, full " +
 			"model), with a crop rotation of two maps. On Day 365 the landscape is replaced: year 2 runs on " +
 			"`Example_Farm_PlotTest_Foodsources.txt` (36 flower patches), year 3 on the example farm again. Both run " +
-			"with StopExtinct? = false. Compared at every step: the gobees median must lie in the NetLogo 5-95 % band. " +
+			"with StopExtinct? = false. Compared at every step: the go-Bumble-BEEHAVE median must lie in the NetLogo 5-95 % band. " +
 			"The table shows day 515 (day 150 of year 2, on the second map).",
 		metrics:   append(slices.Clone(step7MetricNames), "foodsources"),
 		steps:     1095,

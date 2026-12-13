@@ -3,12 +3,12 @@ package sys
 import (
 	"fmt"
 
-	"gobees/comp"
-	"gobees/enum/caste"
-	"gobees/enum/stage"
-	"gobees/globals"
-	"gobees/params"
-	"gobees/util"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/enum/caste"
+	"go-bumblebeehave/enum/stage"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/params"
+	"go-bumblebeehave/util"
 
 	"github.com/mlange-42/ark/ecs"
 )

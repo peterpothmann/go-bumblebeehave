@@ -5,11 +5,11 @@ import (
 	"io"
 	"strings"
 
-	"gobees/util"
+	"go-bumblebeehave/util"
 )
 
 // flowerPatch is one line of the foodsources file: a whole flower patch before it is split into layers.
-// In NetLogo it is a foodsource turtle that dies in CreateLayersProc [LAYR-09]. gobees keeps it as a plain
+// In NetLogo it is a foodsource turtle that dies in CreateLayersProc [LAYR-09]. go-Bumble-BEEHAVE keeps it as a plain
 // struct during setup and creates entities only for the layers (and for flower patches with an empty list).
 type flowerPatch struct {
 	who               int64 // who number, used up at creation [FSRC-04]

@@ -4,10 +4,10 @@ import (
 	"math"
 	"testing"
 
-	"gobees/comp"
-	"gobees/enum/activity"
-	"gobees/enum/caste"
-	"gobees/globals"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/enum/activity"
+	"go-bumblebeehave/enum/caste"
+	"go-bumblebeehave/globals"
 
 	"github.com/mlange-42/ark/ecs"
 )

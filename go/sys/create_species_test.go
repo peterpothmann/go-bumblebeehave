@@ -5,8 +5,8 @@ import (
 	"slices"
 	"testing"
 
-	"gobees/comp"
-	"gobees/globals"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/globals"
 
 	"github.com/mlange-42/ark/ecs"
 )

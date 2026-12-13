@@ -3,10 +3,10 @@ package sys
 import (
 	"math/rand/v2"
 
-	"gobees/comp"
-	"gobees/enum/stage"
-	"gobees/globals"
-	"gobees/params"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/enum/stage"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/params"
 
 	"github.com/mlange-42/ark-tools/resource"
 	"github.com/mlange-42/ark/ecs"

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/internal/examplefiles"
+	"go-bumblebeehave/internal/examplefiles"
 )
 
 // wantExampleFarmParameters holds every value of _SYSTEM_Example_Farm_Parameters.csv [RPAR].

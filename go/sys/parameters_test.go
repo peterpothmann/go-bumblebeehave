@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/globals"
-	"gobees/internal/examplefiles"
-	"gobees/params"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/internal/examplefiles"
+	"go-bumblebeehave/params"
 
 	"github.com/mlange-42/ark-tools/app"
 	"github.com/mlange-42/ark/ecs"
@@ -65,7 +65,7 @@ func TestParseCSOListExample(t *testing.T) {
 }
 
 func TestAllCSOListMissingFile(t *testing.T) {
-	// NetLogo shows a message and continues with an empty list. gobees stops with an error.
+	// NetLogo shows a message and continues with an empty list. go-Bumble-BEEHAVE stops with an error.
 	if _, err := AllCSOlistREP(filepath.Join(t.TempDir(), "missing.csv")); err == nil {
 		t.Error("expected an error for a missing HabitatsFile")
 	}
