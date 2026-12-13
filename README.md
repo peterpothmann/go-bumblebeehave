@@ -52,7 +52,7 @@ All credit for the scientific model belongs to the authors of BEE-STEWARD and it
 | Version | For whom |
 | --- | --- |
 | **go-Bumble-BEEHAVE** (this repository) | users who know BEE-STEWARD in NetLogo and need to trace every result back to the NetLogo code. Same quirks, names and structure as NetLogo 5.3.1. |
-| **[go-Bumble-BEEHAVE-fast](https://github.com/peterpothmann/go-bumblebeehave-fast)** (in development) | users who learn BEE-STEWARD from scratch or need speed. Quirks fixed, names cleaned up, results may differ from NetLogo. |
+| **[go-Bumble-BEEHAVE-fast](https://github.com/peterpothmann/go-bumblebeehave-fast)** | users who learn BEE-STEWARD from scratch or need speed. Quirks fixed, names cleaned up, results may differ from NetLogo. |
 
 ## Validation
 
