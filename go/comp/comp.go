@@ -8,7 +8,7 @@ package comp
 import "github.com/mlange-42/ark/ecs"
 
 // Who is the NetLogo who number of an agent. NetLogo numbers all turtles of all breeds with one counter.
-// Some model code sorts by who, so gobees keeps it (see trans/data-model.md).
+// Some model code sorts by who, so go-Bumble-BEEHAVE keeps it (see trans/data-model.md).
 type Who struct {
 	Who int64
 }

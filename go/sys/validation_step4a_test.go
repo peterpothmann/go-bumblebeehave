@@ -5,8 +5,8 @@ import (
 	"math"
 	"testing"
 
-	"gobees/globals"
-	"gobees/validation"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/validation"
 
 	"github.com/mlange-42/ark/ecs"
 )
@@ -58,14 +58,14 @@ func TestValidationStep4aAgainstNetLogo(t *testing.T) {
 			median := validation.Median(values[m][step])
 			medians, bands = append(medians, median), append(bands, q)
 			if median < q.Q05-tol || median > q.Q95+tol {
-				outside = append(outside, fmt.Sprintf("step %d: gobees median %.10g, NetLogo 5-95 %% [%.10g, %.10g]", step, median, q.Q05, q.Q95))
+				outside = append(outside, fmt.Sprintf("step %d: go-Bumble-BEEHAVE median %.10g, NetLogo 5-95 %% [%.10g, %.10g]", step, median, q.Q05, q.Q95))
 			}
 		}
 		final := reference[validation.Key{Step: steps, Metric: m}]
-		gobees := validation.Median(values[m][steps])
-		t.Logf("%-10s step %3d: gobees median %10.6g | NetLogo median %10.6g", m, steps, gobees, final.Q50)
+		goBumblebeehave := validation.Median(values[m][steps])
+		t.Logf("%-10s step %3d: go-Bumble-BEEHAVE median %10.6g | NetLogo median %10.6g", m, steps, goBumblebeehave, final.Q50)
 		rows = append(rows, validation.ReportRow{Metric: m, Steps: steps + 1, Within: steps + 1 - len(outside),
-			Step: steps, Gobees: gobees, NetLogo: final,
+			Step: steps, GoBumblebeehave: goBumblebeehave, NetLogo: final,
 			Medians: medians, Bands: bands})
 		if len(outside) > 0 {
 			failures = append(failures, fmt.Sprintf("%s: outside the NetLogo band at %d of %d steps, e.g. %s",

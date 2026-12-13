@@ -1,9 +1,9 @@
 package comp
 
 import (
-	"gobees/enum/activity"
-	"gobees/enum/caste"
-	"gobees/enum/stage"
+	"go-bumblebeehave/enum/activity"
+	"go-bumblebeehave/enum/caste"
+	"go-bumblebeehave/enum/stage"
 
 	"github.com/mlange-42/ark/ecs"
 )

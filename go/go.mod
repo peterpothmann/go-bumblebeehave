@@ -1,4 +1,4 @@
-module gobees
+module go-bumblebeehave
 
 go 1.26.5
 

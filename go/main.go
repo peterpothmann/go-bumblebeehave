@@ -7,10 +7,10 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"gobees/globals"
-	"gobees/model"
-	"gobees/obs"
-	"gobees/params"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/model"
+	"go-bumblebeehave/obs"
+	"go-bumblebeehave/params"
 
 	"github.com/alecthomas/kong"
 	"github.com/mlange-42/ark-tools/reporter"
@@ -64,7 +64,7 @@ func (c *cli) parameters() (params.Params, error) {
 func newParser(c *cli) (*kong.Kong, error) {
 	defaults := params.Default()
 	return kong.New(c,
-		kong.Name("gobees"),
+		kong.Name("go-bumblebeehave"),
 		kong.Description("Go port of the NetLogo model BEE-STEWARD. Without flags, it runs the example farm."),
 		kong.UsageOnError(),
 		kong.Vars{
@@ -100,7 +100,7 @@ func main() {
 	if outputFile != "" {
 		// after all model systems, so that each row holds the state at the end of the day.
 		// reporter.CSV writes a row on every tick, creates missing folders and flushes the file in Finalize.
-		// gobees-fast compares its steps with gobees on this output.
+		// go-Bumble-BEEHAVE-fast compares its steps with go-Bumble-BEEHAVE on this output.
 		a.AddSystem(&reporter.CSV{Observer: &obs.DailyOutput{}, File: outputFile, Sep: "\t"})
 	}
 

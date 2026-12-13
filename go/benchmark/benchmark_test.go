@@ -18,7 +18,7 @@ const (
 	javaEnv    = "BENCHMARK_JAVA"            // Java version that ran NetLogo, for the report
 )
 
-// TestCompareWithNetLogo runs gobees with the seeds and days of the NetLogo experiment and writes the report.
+// TestCompareWithNetLogo runs go-Bumble-BEEHAVE with the seeds and days of the NetLogo experiment and writes the report.
 // Skipped unless the CI (or a user) sets the environment above, so that `go test ./...` does not time anything.
 func TestCompareWithNetLogo(t *testing.T) {
 	tablePath, consolePath, reportPath := os.Getenv(tableEnv), os.Getenv(consoleEnv), os.Getenv(reportEnv)
@@ -48,7 +48,7 @@ func TestCompareWithNetLogo(t *testing.T) {
 	for i, run := range netlogo.Runs {
 		seeds[i] = run.Seed
 	}
-	gobees, err := RunGobees(seeds, netlogo.Days, threads)
+	goBumblebeehave, err := RunGoBumblebeehave(seeds, netlogo.Days, threads)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -57,7 +57,7 @@ func TestCompareWithNetLogo(t *testing.T) {
 	if len(commit) > 7 {
 		commit = commit[:7]
 	}
-	r := Report{NetLogo: netlogo, Gobees: gobees, Threads: threads, Machine: Machine{
+	r := Report{NetLogo: netlogo, GoBumblebeehave: goBumblebeehave, Threads: threads, Machine: Machine{
 		CPU:    CPUModel(),
 		Cores:  runtime.NumCPU(),
 		OS:     runtime.GOOS + "/" + runtime.GOARCH,
@@ -76,11 +76,11 @@ func TestCompareWithNetLogo(t *testing.T) {
 // runs. The runs finish in any order.
 const (
 	exampleConsole = `openjdk version "21.0.12.1" 2026-08-18 LTS
-gobees-benchmark setup 1 3.167
-gobees-benchmark setup 2 3.17
+go-bumblebeehave-benchmark setup 1 3.167
+go-bumblebeehave-benchmark setup 2 3.17
 `
 	exampleTable = `"BehaviorSpace results (NetLogo 5.3.1)"
-"C:/Users/pothmann/01-projects/gobees/netlogo/__BEE-STEWARD_RC_ColourVersionMB.nlogo"
+"C:/Users/pothmann/01-projects/go-bumblebeehave/netlogo/__BEE-STEWARD_RC_ColourVersionMB.nlogo"
 "benchmark"
 "10/26/2026 07:21:24:068 +0100"
 "min-pxcor","max-pxcor","min-pycor","max-pycor"
@@ -114,14 +114,14 @@ func TestParseNetLogo(t *testing.T) {
 }
 
 func TestParseNetLogoMissingSetup(t *testing.T) {
-	console := "gobees-benchmark setup 2 3.17\n" // no line for run 1
+	console := "go-bumblebeehave-benchmark setup 2 3.17\n" // no line for run 1
 	if _, err := ParseNetLogo(strings.NewReader(exampleTable), strings.NewReader(console)); err == nil {
 		t.Error("want an error for a run without setup time")
 	}
 }
 
-func TestRunGobees(t *testing.T) {
-	runs, err := RunGobees([]float64{1, 2, 3}, 5, 2)
+func TestRunGoBumblebeehave(t *testing.T) {
+	runs, err := RunGoBumblebeehave([]float64{1, 2, 3}, 5, 2)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -138,7 +138,7 @@ func TestMarkdown(t *testing.T) {
 			{Number: 1, Seed: 1, Setup: 1200 * time.Millisecond, Days: 20 * time.Second, ColoniesFounded: 150},
 			{Number: 2, Seed: 2, Setup: 400 * time.Millisecond, Days: 30 * time.Second, ColoniesFounded: 132},
 		}},
-		Gobees: []Run{
+		GoBumblebeehave: []Run{
 			{Number: 1, Seed: 1, Setup: 4 * time.Millisecond, Days: 100 * time.Millisecond, ColoniesFounded: 140},
 			{Number: 2, Seed: 2, Setup: 6 * time.Millisecond, Days: 150 * time.Millisecond, ColoniesFounded: 145},
 		},

@@ -1,7 +1,7 @@
 package sys
 
 import (
-	"gobees/comp"
+	"go-bumblebeehave/comp"
 )
 
 // The stimulus reporters of a colony, called by ActivityProc [ACT-02]. All stimuli are 0 or 1.

@@ -3,8 +3,8 @@ package sys
 import (
 	"math/rand/v2"
 
-	"gobees/comp"
-	"gobees/util"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/util"
 
 	"github.com/mlange-42/ark/ecs"
 )

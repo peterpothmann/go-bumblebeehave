@@ -5,12 +5,12 @@ import (
 	"math"
 	"testing"
 
-	"gobees/comp"
-	"gobees/enum/caste"
-	"gobees/enum/stage"
-	"gobees/globals"
-	"gobees/params"
-	"gobees/validation"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/enum/caste"
+	"go-bumblebeehave/enum/stage"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/params"
+	"go-bumblebeehave/validation"
 
 	"github.com/mlange-42/ark/ecs"
 )
@@ -76,7 +76,7 @@ func step6Metrics(w *ecs.World) map[string]float64 {
 func TestValidationStep6AgainstNetLogo(t *testing.T) {
 	// Experiment go/validation/experiments/step6.xml: the colony dynamics of year 1 with brood, the daily activity
 	// queue and foraging (steps 4b to 6). NetLogo runs Go without QueensLeavingNestProc and UpdateSeasonalEventsProc
-	// (step 7), and so does gobees: the systems below are model/default.go without the step 7 stubs.
+	// (step 7), and so does go-Bumble-BEEHAVE: the systems below are model/default.go without the step 7 stubs.
 	if testing.Short() {
 		t.Skip("100 runs of 364 days")
 	}
@@ -112,7 +112,7 @@ func TestValidationStep6AgainstNetLogo(t *testing.T) {
 	failures := []string{}
 	for _, metric := range step6MetricNames {
 		outside := []string{}
-		worst, worstStep, worstGobees := 0.0, 0, 0.0 // largest |median difference| / width of the NetLogo band
+		worst, worstStep, worstGoBumblebeehave := 0.0, 0, 0.0 // largest |median difference| / width of the NetLogo band
 		medians, bands := []float64{}, []validation.Quantiles{}
 		for step := 0; step <= steps; step++ {
 			q, ok := reference[validation.Key{Step: step, Metric: metric}]
@@ -124,25 +124,25 @@ func TestValidationStep6AgainstNetLogo(t *testing.T) {
 			median := validation.Median(values[metric][step])
 			medians, bands = append(medians, median), append(bands, q)
 			if width := q.Q95 - q.Q05; width > tol && math.Abs(median-q.Q50)/width > worst {
-				worst, worstStep, worstGobees = math.Abs(median-q.Q50)/width, step, median
+				worst, worstStep, worstGoBumblebeehave = math.Abs(median-q.Q50)/width, step, median
 			}
 			if median < q.Q05-tol || median > q.Q95+tol {
-				outside = append(outside, fmt.Sprintf("step %d: gobees median %.6g, NetLogo 5-95 %% [%.6g, %.6g]", step, median, q.Q05, q.Q95))
+				outside = append(outside, fmt.Sprintf("step %d: go-Bumble-BEEHAVE median %.6g, NetLogo 5-95 %% [%.6g, %.6g]", step, median, q.Q05, q.Q95))
 			}
 		}
 		t.Logf("%-17s %3d of %3d steps within the band", metric, steps+1-len(outside), steps+1)
 		mid := reference[validation.Key{Step: shownStep, Metric: metric}]
-		t.Logf("%-17s day %d: gobees median %.5g, NetLogo median %.5g [%.5g, %.5g]",
+		t.Logf("%-17s day %d: go-Bumble-BEEHAVE median %.5g, NetLogo median %.5g [%.5g, %.5g]",
 			metric, shownStep, validation.Median(values[metric][shownStep]), mid.Q50, mid.Q05, mid.Q95)
 		w := reference[validation.Key{Step: worstStep, Metric: metric}]
-		t.Logf("%-17s largest deviation on day %3d: gobees median %.5g, NetLogo median %.5g [%.5g, %.5g] (%.2f of the band width)",
-			metric, worstStep, worstGobees, w.Q50, w.Q05, w.Q95, worst)
+		t.Logf("%-17s largest deviation on day %3d: go-Bumble-BEEHAVE median %.5g, NetLogo median %.5g [%.5g, %.5g] (%.2f of the band width)",
+			metric, worstStep, worstGoBumblebeehave, w.Q50, w.Q05, w.Q95, worst)
 		// the report shows day 150, the middle of the colony season (at the end of the year nearly all values are 0)
 		rows = append(rows, validation.ReportRow{Metric: metric, Steps: steps + 1, Within: steps + 1 - len(outside),
-			Step: shownStep, Gobees: validation.Median(values[metric][shownStep]), NetLogo: mid,
+			Step: shownStep, GoBumblebeehave: validation.Median(values[metric][shownStep]), NetLogo: mid,
 			Medians: medians, Bands: bands})
 		if len(outside) > 0 {
-			failures = append(failures, fmt.Sprintf("%s: gobees median outside the NetLogo 5-95 %% band at %d of %d steps, e.g. %s",
+			failures = append(failures, fmt.Sprintf("%s: go-Bumble-BEEHAVE median outside the NetLogo 5-95 %% band at %d of %d steps, e.g. %s",
 				metric, len(outside), steps+1, outside[0]))
 		}
 	}
@@ -150,7 +150,7 @@ func TestValidationStep6AgainstNetLogo(t *testing.T) {
 	err = validation.WriteReport(validation.Section{Order: "06", Experiment: "step6", Step: "Steps 4b to 6: colony dynamics in year 1",
 		Description: "Experiment `go/validation/experiments/step6.xml`: example farm, 500 B. terrestris queens, 364 days, with " +
 			"brood, the daily activity queue and foraging. Both models run without QueensLeavingNestProc and " +
-			"UpdateSeasonalEventsProc (step 7). Compared at every step: the gobees median must lie in the NetLogo " +
+			"UpdateSeasonalEventsProc (step 7). Compared at every step: the go-Bumble-BEEHAVE median must lie in the NetLogo " +
 			"5-95 % band. The table shows day 150, the middle of the colony season.",
 		Runs: runs, Rows: rows, Values: values})
 	if err != nil {

@@ -6,11 +6,11 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/comp"
-	"gobees/globals"
-	"gobees/internal/examplefiles"
-	"gobees/params"
-	"gobees/util"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/internal/examplefiles"
+	"go-bumblebeehave/params"
+	"go-bumblebeehave/util"
 
 	"github.com/mlange-42/ark-tools/resource"
 	"github.com/mlange-42/ark/ecs"

@@ -1,7 +1,7 @@
-# Run time of gobees and NetLogo on the example farm (go/benchmark/README.md). Runs only in pull requests with the
+# Run time of go-Bumble-BEEHAVE and NetLogo on the example farm (go/benchmark/README.md). Runs only in pull requests with the
 # label "benchmark": when the label is added, and on every push to the pull request while it has the label.
 #
-# NetLogo 5.3.1 and gobees run one after the other on the same runner, with the same seeds, days and number of runs
+# NetLogo 5.3.1 and go-Bumble-BEEHAVE run one after the other on the same runner, with the same seeds, days and number of runs
 # at the same time. The workflow commits the report go/benchmark/benchmark-report.md to the branch of the pull
 # request, so that a squash merge brings it to main, and adds it to the summary of the run.
 name: Benchmark
@@ -62,7 +62,7 @@ jobs:
           tar xzf "$RUNNER_TEMP/netlogo.tgz" -C ~/netlogo
 
       # Compiled before NetLogo runs, so that nothing else runs on the runner while NetLogo is timed.
-      - name: Build gobees
+      - name: Build go-Bumble-BEEHAVE
         working-directory: go
         run: go test -c -o "$RUNNER_TEMP/benchmark.test" ./benchmark
 
@@ -72,7 +72,7 @@ jobs:
       - name: Run NetLogo
         run: bash go/benchmark/run_netlogo.sh ~/netlogo/netlogo-5.3.1-64 "$BENCHMARK_THREADS" "$RUNNER_TEMP/netlogo_table.csv" "$RUNNER_TEMP/netlogo_console.txt"
 
-      - name: Run gobees and write the report
+      - name: Run go-Bumble-BEEHAVE and write the report
         working-directory: go/benchmark
         env:
           BENCHMARK_NETLOGO_TABLE: ${{ runner.temp }}/netlogo_table.csv

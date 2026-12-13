@@ -5,7 +5,7 @@ import (
 	"io"
 	"slices"
 
-	"gobees/util"
+	"go-bumblebeehave/util"
 )
 
 // flowerSpeciesData is one row of the FlowerspeciesFile, i.e. the data per flower of one flower species [LAYR-02].

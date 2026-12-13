@@ -1,9 +1,9 @@
 package sys
 
 import (
-	"gobees/comp"
-	"gobees/globals"
-	"gobees/params"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/params"
 
 	"github.com/mlange-42/ark-tools/resource"
 	"github.com/mlange-42/ark/ecs"

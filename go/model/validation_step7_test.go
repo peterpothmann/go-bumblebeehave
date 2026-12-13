@@ -3,12 +3,12 @@ package model
 import (
 	"testing"
 
-	"gobees/comp"
-	"gobees/enum/activity"
-	"gobees/enum/caste"
-	"gobees/enum/stage"
-	"gobees/globals"
-	"gobees/validation"
+	"go-bumblebeehave/comp"
+	"go-bumblebeehave/enum/activity"
+	"go-bumblebeehave/enum/caste"
+	"go-bumblebeehave/enum/stage"
+	"go-bumblebeehave/globals"
+	"go-bumblebeehave/validation"
 
 	"github.com/mlange-42/ark/ecs"
 )
@@ -70,7 +70,7 @@ func step7Metrics(w *ecs.World) map[string]float64 {
 }
 
 func TestValidationStep7AgainstNetLogo(t *testing.T) {
-	// Experiment go/validation/experiments/step7.xml: the full model (NetLogo Go, gobees model.Default) over 3 years
+	// Experiment go/validation/experiments/step7.xml: the full model (NetLogo Go, go-Bumble-BEEHAVE model.Default) over 3 years
 	// on the example farm. Both run with StopExtinct? = false [GO-20].
 	compareWithNetLogo(t, netLogoComparison{
 		reference:  validation.NetLogoStep7,
@@ -79,9 +79,9 @@ func TestValidationStep7AgainstNetLogo(t *testing.T) {
 		step:       "Step 7: the year cycle",
 		title:      "Example farm, 3 years",
 		description: "Experiment `go/validation/experiments/step7.xml`: example farm, 500 B. terrestris queens, 1095 days, the " +
-			"full model (NetLogo `Go`, gobees `model.Default`) with the year cycle: young queens leave the nest and " +
+			"full model (NetLogo `Go`, go-Bumble-BEEHAVE `model.Default`) with the year cycle: young queens leave the nest and " +
 			"hibernate, the season ends, the queens emerge again. Both run with StopExtinct? = false. Compared " +
-			"at every step: the gobees median must lie in the NetLogo 5-95 % band. The table shows day 515 (day 150 " +
+			"at every step: the go-Bumble-BEEHAVE median must lie in the NetLogo 5-95 % band. The table shows day 515 (day 150 " +
 			"of year 2).",
 		metrics:   step7MetricNames,
 		steps:     1095,
