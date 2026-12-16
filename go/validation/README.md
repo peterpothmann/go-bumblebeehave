@@ -1,20 +1,20 @@
 # Validation against NetLogo
 
-`go-Bumble-BEEHAVE` is compared with the original NetLogo model as early as possible. The final report is [validation-report.md](validation-report.md) in this folder. The CI writes it in every pull request and commits it to the branch of the pull request, so it reaches `main` with the squash merge (details in [Results](#results)). Each experiment measures only quantities that depend on the parts already translated, so a deviation points to the steps that cause it.
+`GO-BumbleBEEHAVE` is compared with the original NetLogo model as early as possible. The final report is [validation-report.md](validation-report.md) in this folder. The CI writes it in every pull request and commits it to the branch of the pull request, so it reaches `main` with the squash merge (details in [Results](#results)). Each experiment measures only quantities that depend on the parts already translated, so a deviation points to the steps that cause it.
 
 The comparison starts with step 3. Steps 0 to 2 produce no dynamics that could be compared over time: step 0 is the schedule, step 1 reads parameters, step 2 builds the landscape and the species. Their results are checked by unit tests against the input files, and the landscape and species values are also compared with NetLogo at step 0 of the step 3 experiment. So the first experiment covers steps 1 to 3 together. From step 3 on, every step gets its own experiment with the quantities that become comparable with it (see the overview below).
 
-Method (as in [beecs](https://github.com/mlange-42/beecs)): NetLogo and `go-Bumble-BEEHAVE` each run the same experiment 100 times. Single runs cannot be compared, because NetLogo's random number sequence cannot be reproduced in Go. Instead, the distributions over the 100 runs are compared, on **every single day**.
+Method (as in [beecs](https://github.com/mlange-42/beecs)): NetLogo and `GO-BumbleBEEHAVE` each run the same experiment 100 times. Single runs cannot be compared, because NetLogo's random number sequence cannot be reproduced in Go. Instead, the distributions over the 100 runs are compared, on **every single day**.
 
 ## How every day is checked
 
 An experiment records a set of metrics (e.g. the number of colonies, workers, the energy stores) after the setup (day 0) and after every simulated day (tick). For every metric and every day:
 
 1. NetLogo: the 100 values of this day give the quantiles 5, 25, 50, 75 and 95 %. The range from 5 % to 95 % is the NetLogo band of this day: 90 % of the NetLogo runs lie within it.
-2. `go-Bumble-BEEHAVE`: the median of its 100 values of the same day.
-3. The day passes if the `go-Bumble-BEEHAVE` median lies within the NetLogo band of that day.
+2. `GO-BumbleBEEHAVE`: the median of its 100 values of the same day.
+3. The day passes if the `GO-BumbleBEEHAVE` median lies within the NetLogo band of that day.
 
-A metric passes only if it passes on every day of the experiment, e.g. on all 365 days (0 to 364) of step 6. One day outside the band makes the test fail and names the day. The report therefore says "365 of 365 days" for every metric, and shows the values of one day as an example (step 6: day 150, the middle of the colony season; at the end of the year nearly all values are 0). The test log also names the day on which the `go-Bumble-BEEHAVE` median is farthest from the NetLogo median, relative to the width of the band.
+A metric passes only if it passes on every day of the experiment, e.g. on all 365 days (0 to 364) of step 6. One day outside the band makes the test fail and names the day. The report therefore says "365 of 365 days" for every metric, and shows the values of one day as an example (step 6: day 150, the middle of the colony season; at the end of the year nearly all values are 0). The test log also names the day on which the `GO-BumbleBEEHAVE` median is farthest from the NetLogo median, relative to the width of the band.
 
 For values that depend only on the landscape (step 4a), all NetLogo runs agree up to the last digits of float sums, so the band is widened by a relative tolerance of 1e-9.
 
@@ -70,9 +70,9 @@ written by `scripts/parameter_files.py`, each the example farm file with a few v
 | `step8_settings.xml` | `WinterMortality?`, `MergeHedges?`, `MinSizeFoodSources?`, `RemoveEmptyFoodSources?`, `KeepDeadColonies?` = false, `MaxHibernatingQueens` = 150 (takes effect on every 1 January, also on the first day of the run) | 730 |
 
 NetLogo reads these files through `MyParametersFile` (set in the experiment, with `ProjectsOwnParameterFile?` =
-false), the go-Bumble-BEEHAVE tests parse the same files (embedded by `go/validation/reference.go`).
+false), the GO-BumbleBEEHAVE tests parse the same files (embedded by `go/validation/reference.go`).
 
-Random numbers: NetLogo runs without explicit seed (`RAND_SEED` = 0), go-Bumble-BEEHAVE uses the seeds 1 to 100. The go-Bumble-BEEHAVE tests read the
+Random numbers: NetLogo runs without explicit seed (`RAND_SEED` = 0), GO-BumbleBEEHAVE uses the seeds 1 to 100. The GO-BumbleBEEHAVE tests read the
 same input files, copied into `go/internal/examplefiles`.
 
 ## Steps and their validation
@@ -90,10 +90,10 @@ The translation proceeds in steps. Each step is annotated in the NetLogo code, r
 | 4b   | brood without foraging:`EgglayingProc`, `EggsParameterSettingProc`, `DevelopmentProc` and sub-procedures, `DetermineCaste_REP`, `MortalityBroodProc`, `FeedLarvaeProc`, `NeedNectarPollenLarvaeTodayProc`, `MaxWeightGainToday_mg_REP`, `QueenProductionDateProc`                                                                                                                              | done    | compared together with step 6 (`experiments/step6.xml`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 5    | daily activity queue:`NextActiveBeeREP`, `ActivityProc`, the stimulus reporters, `BroodIncubationProc`                                                                                                                                                                                                                                                                                         | done    | compared together with step 6 (`experiments/step6.xml`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | 6    | foraging:`ForagingProc` and all `Foraging_...` procedures, `HandlingTime_s_REP`, `DetectionProbREP`                                                                                                                                                                                                                                                                                            | done    | `experiments/step6.xml`: colony dynamics of year 1 (364 days) for steps 4b to 6 together: colonies, brood, adults, stores, foraging trips, switch point, queen production, nectar and pollen left in the landscape. NetLogo runs `Go` without `QueensLeavingNestProc` and `UpdateSeasonalEventsProc` (step 7).                                                                                                                                                                                                              |
-| 7    | year cycle and population:`UpdateSeasonalEventsProc`, `QueensLeavingNestProc`, winter, badgers, Psithyrus, `DieProc` (colonies, badgers), `OutputDailyProc`, `CheckNumbersProc`, crop rotation                                                                                                                                                                                                 | done    | `experiments/step7.xml`: the full model (NetLogo `Go`, go-Bumble-BEEHAVE `model.Default`) over 3 years (1095 days): colonies, dead and founded colonies, brood, adults, young and hibernating queens, stores, foraging trips, nectar and pollen left in the landscape. `experiments/step7_badgers.xml`: the same with 2 badgers. `experiments/step7_crop.xml`: the same with a crop rotation of two maps (badgers and crop rotation do not run on the example farm). All three: every metric within the NetLogo band on all 1096 days. |
+| 7    | year cycle and population:`UpdateSeasonalEventsProc`, `QueensLeavingNestProc`, winter, badgers, Psithyrus, `DieProc` (colonies, badgers), `OutputDailyProc`, `CheckNumbersProc`, crop rotation                                                                                                                                                                                                 | done    | `experiments/step7.xml`: the full model (NetLogo `Go`, GO-BumbleBEEHAVE `model.Default`) over 3 years (1095 days): colonies, dead and founded colonies, brood, adults, young and hibernating queens, stores, foraging trips, nectar and pollen left in the landscape. `experiments/step7_badgers.xml`: the same with 2 badgers. `experiments/step7_crop.xml`: the same with a crop rotation of two maps (badgers and crop rotation do not run on the example farm). All three: every metric within the NetLogo band on all 1096 days. |
 | 8 | model branches that the example farm does not use, each in its own experiment: individual-based colonies (`COLONIES_IBM`), diploid males (`SexLocus?`), queens without males (`UnlimitedMales?` = false), `WinterMortality?` = false, `MergeHedges?` = false, other `ForagingMortalityModel` values, the limit of hibernating queens (`MaxHibernatingQueens`), several species incl. Psithyrus | done | `experiments/step8_ibm.xml`, `step8_genetics.xml`, `step8_species.xml`, `step8_weather.xml`, `step8_settings.xml`: the full model over 2 years (730 days) with the metrics of step 7 plus a few per experiment (individual-based colonies and bee agents, diploid males, colonies per species and Psithyrus, foraging period, foodsources and removed queens). All five: every metric within the NetLogo band on all 731 days. |
-| 9 | plots: per metric the NetLogo band (5-95 %), the NetLogo median and the go-Bumble-BEEHAVE median over the days, as images in`validation-report.md` | done | one image per experiment below its table in `validation-report.md` (`plots/<experiment>.png`), drawn by the comparison tests with gonum/plot |
-| 10 | run time: NetLogo against go-Bumble-BEEHAVE on the example farm (6 runs of one year, setup and days timed separately), in pull requests with the label `benchmark`. Not part of the validation, see [go/benchmark/README.md](../benchmark/README.md) | done | – |
+| 9 | plots: per metric the NetLogo band (5-95 %), the NetLogo median and the GO-BumbleBEEHAVE median over the days, as images in`validation-report.md` | done | one image per experiment below its table in `validation-report.md` (`plots/<experiment>.png`), drawn by the comparison tests with gonum/plot |
+| 10 | run time: NetLogo against GO-BumbleBEEHAVE on the example farm (6 runs of one year, setup and days timed separately), in pull requests with the label `benchmark`. Not part of the validation, see [go/benchmark/README.md](../benchmark/README.md) | done | – |
 
 ## Files
 
@@ -153,21 +153,21 @@ Notes on the NetLogo command line:
 - The classpath must be the one in `app\NetLogo.cfg`. Adding all jars of the folder fails, because `NetLogoLite.jar` contains conflicting classes.
 - With 20 threads, 100 runs of 250 days take about 6 minutes (one run about 17 s).
 
-## Recording the results for go-Bumble-BEEHAVE-fast
+## Recording the results for GO-BumbleBEEHAVE-fast
 
 If `VALIDATION_DUMP_DIR` is set to a folder, every comparison test also records the results of its runs there
 (`WriteReport`, `summary.go`): per experiment the quantiles per day, the run summaries (the value at day 0, the
-maximum and the mean of every year) and a description of the experiment. The CI of go-Bumble-BEEHAVE-fast runs the comparison
-tests of go-Bumble-BEEHAVE this way and compares the recorded results of go-Bumble-BEEHAVE and go-Bumble-BEEHAVE-fast. `summary.go` is the same file
+maximum and the mean of every year) and a description of the experiment. The CI of GO-BumbleBEEHAVE-fast runs the comparison
+tests of GO-BumbleBEEHAVE this way and compares the recorded results of GO-BumbleBEEHAVE and GO-BumbleBEEHAVE-fast. `summary.go` is the same file
 in both repositories, so that both write the same format. Without the variable nothing changes.
 
 ## Results
 
 The results are not written down by hand. The CI (workflow "Tests", `.github/workflows/tests.yml`) runs all tests
 on every pull request and on every push to `main`. The comparison tests write the report
-[validation-report.md](validation-report.md): for every metric, on how many days the go-Bumble-BEEHAVE median lies within the
+[validation-report.md](validation-report.md): for every metric, on how many days the GO-BumbleBEEHAVE median lies within the
 NetLogo band (see "How every day is checked"), and the values of one example day. Below each table is one image
-with a small plot per metric over all compared days: the NetLogo 5-95 % band and median (blue) and the go-Bumble-BEEHAVE median
+with a small plot per metric over all compared days: the NetLogo 5-95 % band and median (blue) and the GO-BumbleBEEHAVE median
 (orange), from `go/validation/plots/<experiment>.png`. Metrics compared only on day 0 (part of step 3) have no plot.
 
 - In a pull request, the CI commits the report and the plots to the branch of the pull request ("Update validation
@@ -178,7 +178,7 @@ with a small plot per metric over all compared days: the NetLogo 5-95 % band and
 - The summary of each run (Actions, then the run) shows all test results and the report, which are also attached to
   the run as artifact `reports`.
 
-The go-Bumble-BEEHAVE runs use fixed seeds (1 to 100), so the report changes only when the results change.
+The GO-BumbleBEEHAVE runs use fixed seeds (1 to 100), so the report changes only when the results change.
 
 What each experiment measures and why is described in the experiment file (e.g. `experiments/step3.xml`) and in the
 comparison test (e.g. `go/sys/validation_step3_test.go`).

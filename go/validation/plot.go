@@ -37,10 +37,10 @@ const (
 )
 
 // plotCaption explains the plots below the image in the report.
-const plotCaption = "Blue: NetLogo median and 5-95 % band, orange: go-Bumble-BEEHAVE median, x axis: day."
+const plotCaption = "Blue: NetLogo median and 5-95 % band, orange: GO-BumbleBEEHAVE median, x axis: day."
 
 // writePlot draws one panel per row that has at least 2 days (Medians, Bands) into a PNG file: the NetLogo band,
-// the NetLogo median and the go-Bumble-BEEHAVE median over the days. The first tile holds the legend. It returns false and
+// the NetLogo median and the GO-BumbleBEEHAVE median over the days. The first tile holds the legend. It returns false and
 // writes nothing if no row has 2 days.
 func writePlot(path string, rows []ReportRow) (bool, error) {
 	plots := []*plot.Plot{legendPlot()}
@@ -163,7 +163,7 @@ func legendPlot() *plot.Plot {
 	gb := &plotter.Line{LineStyle: draw.LineStyle{Color: colourGoBumblebeehave, Width: vg.Points(2)}}
 	p.Legend.Add("NetLogo 5-95 % band (100 runs)", band)
 	p.Legend.Add("NetLogo median", nl)
-	p.Legend.Add("go-Bumble-BEEHAVE median (100 runs)", gb)
+	p.Legend.Add("GO-BumbleBEEHAVE median (100 runs)", gb)
 	p.Legend.Top, p.Legend.Left = true, true
 	p.Legend.TextStyle.Color = colourText
 	p.Legend.TextStyle.Font.Size = vg.Points(fontLegend)

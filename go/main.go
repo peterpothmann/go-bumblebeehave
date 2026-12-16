@@ -100,7 +100,7 @@ func main() {
 	if outputFile != "" {
 		// after all model systems, so that each row holds the state at the end of the day.
 		// reporter.CSV writes a row on every tick, creates missing folders and flushes the file in Finalize.
-		// go-Bumble-BEEHAVE-fast compares its steps with go-Bumble-BEEHAVE on this output.
+		// GO-BumbleBEEHAVE-fast compares its steps with GO-BumbleBEEHAVE on this output.
 		a.AddSystem(&reporter.CSV{Observer: &obs.DailyOutput{}, File: outputFile, Sep: "\t"})
 	}
 

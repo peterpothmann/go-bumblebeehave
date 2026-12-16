@@ -29,7 +29,7 @@ type netLogoComparison struct {
 }
 
 // compareWithNetLogo runs model.Default 100 times (seeds 1 to 100) with StopExtinct? = false, as the experiments do
-// [GO-20], and requires the go-Bumble-BEEHAVE median of every metric to lie within the NetLogo 5-95 % band on every day.
+// [GO-20], and requires the GO-BumbleBEEHAVE median of every metric to lie within the NetLogo 5-95 % band on every day.
 // It logs the result and writes the report (validation.WriteReport).
 func compareWithNetLogo(t *testing.T, c netLogoComparison) {
 	t.Helper()
@@ -99,21 +99,21 @@ func compareWithNetLogo(t *testing.T, c netLogoComparison) {
 				worst, worstStep, worstGoBumblebeehave = math.Abs(median-q.Q50)/width, step, median
 			}
 			if median < q.Q05-tol || median > q.Q95+tol {
-				outside = append(outside, fmt.Sprintf("step %d: go-Bumble-BEEHAVE median %.6g, NetLogo 5-95 %% [%.6g, %.6g]", step, median, q.Q05, q.Q95))
+				outside = append(outside, fmt.Sprintf("step %d: GO-BumbleBEEHAVE median %.6g, NetLogo 5-95 %% [%.6g, %.6g]", step, median, q.Q05, q.Q95))
 			}
 		}
 		t.Logf("%-18s %4d of %4d steps within the band", metric, c.steps+1-len(outside), c.steps+1)
 		mid := reference[validation.Key{Step: c.shownStep, Metric: metric}]
-		t.Logf("%-18s day %d: go-Bumble-BEEHAVE median %.5g, NetLogo median %.5g [%.5g, %.5g]",
+		t.Logf("%-18s day %d: GO-BumbleBEEHAVE median %.5g, NetLogo median %.5g [%.5g, %.5g]",
 			metric, c.shownStep, validation.Median(values[metric][c.shownStep]), mid.Q50, mid.Q05, mid.Q95)
 		w := reference[validation.Key{Step: worstStep, Metric: metric}]
-		t.Logf("%-18s largest deviation on day %4d: go-Bumble-BEEHAVE median %.5g, NetLogo median %.5g [%.5g, %.5g] (%.2f of the band width)",
+		t.Logf("%-18s largest deviation on day %4d: GO-BumbleBEEHAVE median %.5g, NetLogo median %.5g [%.5g, %.5g] (%.2f of the band width)",
 			metric, worstStep, worstGoBumblebeehave, w.Q50, w.Q05, w.Q95, worst)
 		rows = append(rows, validation.ReportRow{Metric: metric, Steps: c.steps + 1, Within: c.steps + 1 - len(outside),
 			Step: c.shownStep, GoBumblebeehave: validation.Median(values[metric][c.shownStep]), NetLogo: mid,
 			Medians: medians, Bands: bands})
 		if len(outside) > 0 {
-			failures = append(failures, fmt.Sprintf("%s: go-Bumble-BEEHAVE median outside the NetLogo 5-95 %% band at %d of %d steps, e.g. %s",
+			failures = append(failures, fmt.Sprintf("%s: GO-BumbleBEEHAVE median outside the NetLogo 5-95 %% band at %d of %d steps, e.g. %s",
 				metric, len(outside), c.steps+1, outside[0]))
 		}
 	}

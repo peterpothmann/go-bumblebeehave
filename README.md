@@ -1,12 +1,12 @@
 <div align="center">
 
-<img alt="go-Bumble-BEEHAVE" src="docs/logo/go-bumblebeehave-logo-dark.svg" width="560">
+<img alt="GO-BumbleBEEHAVE" src="docs/logo/go-bumblebeehave-logo-dark.svg" width="560">
 
 [![Tests](https://github.com/peterpothmann/go-bumblebeehave/actions/workflows/tests.yml/badge.svg)](https://github.com/peterpothmann/go-bumblebeehave/actions/workflows/tests.yml)
 
 </div>
 
-go-Bumble-BEEHAVE is the bumblebee model [Bumble-BEEHAVE](https://beehave-model.net/category/bumblebeehave/) ([Becher et al. 2018](#ref-becher2018)) translated from NetLogo to Go, in the version that ships with [BEE-STEWARD](https://beehave-model.net/bee-steward-is-published/) ([Twiston-Davies et al. 2021](#ref-twiston-davies2021)). It is built on the [Ark](https://github.com/mlange-42/ark) entity component system and reproduces the NetLogo model, including its quirks.
+GO-BumbleBEEHAVE is the bumblebee model [Bumble-BEEHAVE](https://beehave-model.net/category/bumblebeehave/) ([Becher et al. 2018](#ref-becher2018)) translated from NetLogo to Go, in the version that ships with [BEE-STEWARD](https://beehave-model.net/bee-steward-is-published/) ([Twiston-Davies et al. 2021](#ref-twiston-davies2021)). It is built on the [Ark](https://github.com/mlange-42/ark) entity component system and reproduces the NetLogo model, including its quirks.
 
 ## Quick start
 
@@ -35,11 +35,11 @@ go run . -p my_Parameters.csv -d path/to/inputs -s 3 --days 730 -o             #
 go run . --help                                                                # all flags
 ```
 
-go-Bumble-BEEHAVE reads the NetLogo input files unchanged. The parameter file names the species, flower species and habitat files. These files and the foodsources file of the map must lie in the `-d` folder. The parameter file can lie anywhere. Unlike NetLogo, go-Bumble-BEEHAVE stops with an error if the parameter file is missing.
+GO-BumbleBEEHAVE reads the NetLogo input files unchanged. The parameter file names the species, flower species and habitat files. These files and the foodsources file of the map must lie in the `-d` folder. The parameter file can lie anywhere. Unlike NetLogo, GO-BumbleBEEHAVE stops with an error if the parameter file is missing.
 
 The daily output is a tab-separated file with one row per day. Its columns carry the NetLogo names: the globals of `OutputDailyProc` and the metrics of the validation experiments. The column `ticks` counts the NetLogo ticks (1 on the first day).
 
-A graphical interface is available in [go-Bumble-BEEHAVE-ui](https://github.com/peterpothmann/go-bumblebeehave-ui).
+A graphical interface is available in [GO-BumbleBEEHAVE-ui](https://github.com/peterpothmann/go-bumblebeehave-ui).
 
 ## What the model does
 
@@ -51,12 +51,12 @@ All credit for the scientific model belongs to the authors of BEE-STEWARD and it
 
 | Version | For whom |
 | --- | --- |
-| **go-Bumble-BEEHAVE** (this repository) | users who know BEE-STEWARD in NetLogo and need to trace every result back to the NetLogo code. Same quirks, names and structure as NetLogo 5.3.1. |
-| **[go-Bumble-BEEHAVE-fast](https://github.com/peterpothmann/go-bumblebeehave-fast)** | users who learn BEE-STEWARD from scratch or need speed. Quirks fixed, names cleaned up, results may differ from NetLogo. |
+| **GO-BumbleBEEHAVE** (this repository) | users who know BEE-STEWARD in NetLogo and need to trace every result back to the NetLogo code. Same quirks, names and structure as NetLogo 5.3.1. |
+| **[GO-BumbleBEEHAVE-fast](https://github.com/peterpothmann/go-bumblebeehave-fast)** | users who learn BEE-STEWARD from scratch or need speed. Quirks fixed, names cleaned up, results may differ from NetLogo. |
 
 ## Validation
 
-go-Bumble-BEEHAVE runs the full model. Single runs cannot be compared with NetLogo, because the random number sequences differ. Instead, 100 NetLogo runs give a 5–95 % band per day, and the median of 100 go-Bumble-BEEHAVE runs must lie inside the band on every day. All experiments pass. The NetLogo results are stored in the repository, so NetLogo is not needed to run the tests.
+GO-BumbleBEEHAVE runs the full model. Single runs cannot be compared with NetLogo, because the random number sequences differ. Instead, 100 NetLogo runs give a 5–95 % band per day, and the median of 100 GO-BumbleBEEHAVE runs must lie inside the band on every day. All experiments pass. The NetLogo results are stored in the repository, so NetLogo is not needed to run the tests.
 
 ```shell
 cd go
@@ -71,7 +71,7 @@ Report with plots: [go/validation/validation-report.md](go/validation/validation
 1. The NetLogo procedures are annotated in [netlogo/__BEE-STEWARD_RC_ColourVersionMB.nlogo](netlogo/__BEE-STEWARD_RC_ColourVersionMB.nlogo). Every step inside a procedure gets a code such as `[UCOL-02]`.
 2. Questionable NetLogo behaviour is recorded in [trans/netlogo-findings.md](trans/netlogo-findings.md) and checked in NetLogo.
 3. Each procedure is translated to Go. Every Go system names the codes it translates, and every finding gets a test.
-4. go-Bumble-BEEHAVE is compared with NetLogo (see [Validation](#validation)).
+4. GO-BumbleBEEHAVE is compared with NetLogo (see [Validation](#validation)).
 
 ## Repository layout
 
@@ -86,7 +86,7 @@ Report with plots: [go/validation/validation-report.md](go/validation/validation
 | `go/enum` | castes, stages and activities |
 | `go/obs` | observers of the model output |
 | `go/validation` | comparison with NetLogo |
-| `go/benchmark` | run time of go-Bumble-BEEHAVE and NetLogo |
+| `go/benchmark` | run time of GO-BumbleBEEHAVE and NetLogo |
 | `netlogo` | the annotated NetLogo model and its input files |
 | `trans` | findings on the NetLogo code |
 
@@ -102,4 +102,4 @@ The layout follows [beecs](https://github.com/mlange-42/beecs).
 ## Related projects
 
 - [BEE-STEWARD](https://beehave-model.net/bee-steward-is-published/): the original NetLogo model.
-- [beecs](https://github.com/mlange-42/beecs): the honeybee model [BEEHAVE](https://beehave-model.net/) ([Becher et al. 2014](#ref-becher2014)) in Go with Ark. go-Bumble-BEEHAVE took its layout and several ideas from it.
+- [beecs](https://github.com/mlange-42/beecs): the honeybee model [BEEHAVE](https://beehave-model.net/) ([Becher et al. 2014](#ref-becher2014)) in Go with Ark. GO-BumbleBEEHAVE took its layout and several ideas from it.

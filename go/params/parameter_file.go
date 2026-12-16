@@ -13,7 +13,7 @@ import (
 // ParameterFile contains all parameters of the NetLogo parameter file (e.g. _SYSTEM_Parameters.csv).
 //
 // The tag `netlogo` holds the column name in the file. Parameters that are only used by the GUI
-// are read (an unknown column is an error, as in NetLogo) but not used by go-Bumble-BEEHAVE.
+// are read (an unknown column is an error, as in NetLogo) but not used by GO-BumbleBEEHAVE.
 type ParameterFile struct {
 	AbundanceBoost                      float64 `netlogo:"AbundanceBoost"`                      // Factor on the flower abundance of all foodsources.
 	BeeSpeciesInitialQueensListAsString string  `netlogo:"BeeSpeciesInitialQueensListAsString"` // Species and initial queens, e.g. "B_terrestris 500" [QINI].

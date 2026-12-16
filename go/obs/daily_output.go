@@ -59,7 +59,7 @@ var netLogoSpecies = []string{"B_terrestris", "B_pascuorum", "B_lapidarius", "B_
 // All at the end of the day. reporter.CSV adds its own first column t, which counts its updates from 0 and is
 // therefore ticks - 1 (see globals.Ticks). The column ticks gives the NetLogo day.
 //
-// go-Bumble-BEEHAVE-fast writes the same columns (plus ForagerDeathsToday) and compares its steps with go-Bumble-BEEHAVE on them, matched
+// GO-BumbleBEEHAVE-fast writes the same columns (plus ForagerDeathsToday) and compares its steps with GO-BumbleBEEHAVE on them, matched
 // by name, so the names must not change. DailyOutput only reads the world: the runs are the same with and without it.
 type DailyOutput struct {
 	ticks        ecs.Resource[globals.Ticks]

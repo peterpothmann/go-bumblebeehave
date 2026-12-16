@@ -65,7 +65,7 @@ func TestParseCSOListExample(t *testing.T) {
 }
 
 func TestAllCSOListMissingFile(t *testing.T) {
-	// NetLogo shows a message and continues with an empty list. go-Bumble-BEEHAVE stops with an error.
+	// NetLogo shows a message and continues with an empty list. GO-BumbleBEEHAVE stops with an error.
 	if _, err := AllCSOlistREP(filepath.Join(t.TempDir(), "missing.csv")); err == nil {
 		t.Error("expected an error for a missing HabitatsFile")
 	}

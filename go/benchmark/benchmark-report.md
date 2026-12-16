@@ -1,8 +1,8 @@
-# Run time of go-Bumble-BEEHAVE and NetLogo
+# Run time of GO-BumbleBEEHAVE and NetLogo
 
-The example farm with 6 seeds, 365 days each, 2 runs at the same time in both models. NetLogo 5.3.1 runs headless with BehaviorSpace and the GUI switches off. Setup is the time of NetLogo's Setup and of the go-Bumble-BEEHAVE setup, including reading the input files. The days are timed separately, without output during the run. Details: go/benchmark/README.md.
+The example farm with 6 seeds, 365 days each, 2 runs at the same time in both models. NetLogo 5.3.1 runs headless with BehaviorSpace and the GUI switches off. Setup is the time of NetLogo's Setup and of the GO-BumbleBEEHAVE setup, including reading the input files. The days are timed separately, without output during the run. Details: go/benchmark/README.md.
 
-| | NetLogo median (min-max) | go-Bumble-BEEHAVE median (min-max) | NetLogo / go-Bumble-BEEHAVE |
+| | NetLogo median (min-max) | GO-BumbleBEEHAVE median (min-max) | NetLogo / GO-BumbleBEEHAVE |
 | --- | ---: | ---: | ---: |
 | Setup | 646 ms (379 ms-2.6 s) | 5 ms (3 ms-10 ms) | 121 |
 | 365 days | 31.3 s (25.3 s-43.2 s) | 359 ms (282 ms-403 ms) | 87 |
@@ -11,7 +11,7 @@ The example farm with 6 seeds, 365 days each, 2 runs at the same time in both mo
 
 The runs of both models with the same seed are not the same run: NetLogo's random numbers cannot be reproduced in Go. The colonies founded show that both did a comparable amount of work.
 
-| Run | Seed | NetLogo setup | NetLogo days | NetLogo colonies founded | go-Bumble-BEEHAVE setup | go-Bumble-BEEHAVE days | go-Bumble-BEEHAVE colonies founded |
+| Run | Seed | NetLogo setup | NetLogo days | NetLogo colonies founded | GO-BumbleBEEHAVE setup | GO-BumbleBEEHAVE days | GO-BumbleBEEHAVE colonies founded |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | 1 | 2.6 s | 43.2 s | 154 | 10 ms | 348 ms | 132 |
 | 2 | 2 | 2.6 s | 32.2 s | 150 | 7 ms | 282 ms | 123 |

@@ -58,12 +58,12 @@ func TestValidationStep4aAgainstNetLogo(t *testing.T) {
 			median := validation.Median(values[m][step])
 			medians, bands = append(medians, median), append(bands, q)
 			if median < q.Q05-tol || median > q.Q95+tol {
-				outside = append(outside, fmt.Sprintf("step %d: go-Bumble-BEEHAVE median %.10g, NetLogo 5-95 %% [%.10g, %.10g]", step, median, q.Q05, q.Q95))
+				outside = append(outside, fmt.Sprintf("step %d: GO-BumbleBEEHAVE median %.10g, NetLogo 5-95 %% [%.10g, %.10g]", step, median, q.Q05, q.Q95))
 			}
 		}
 		final := reference[validation.Key{Step: steps, Metric: m}]
 		goBumblebeehave := validation.Median(values[m][steps])
-		t.Logf("%-10s step %3d: go-Bumble-BEEHAVE median %10.6g | NetLogo median %10.6g", m, steps, goBumblebeehave, final.Q50)
+		t.Logf("%-10s step %3d: GO-BumbleBEEHAVE median %10.6g | NetLogo median %10.6g", m, steps, goBumblebeehave, final.Q50)
 		rows = append(rows, validation.ReportRow{Metric: m, Steps: steps + 1, Within: steps + 1 - len(outside),
 			Step: steps, GoBumblebeehave: goBumblebeehave, NetLogo: final,
 			Medians: medians, Bands: bands})

@@ -139,7 +139,7 @@ func TestCropRotation(t *testing.T) {
 	if !slices.Equal(r.AllPatchesInRangeList, inRange) || !slices.Equal(r.AllSourcesInFlowerAndRangeList, inRange) || w.Alive(anyFs) {
 		t.Errorf("allPatchesInRangeList and allSourcesInFlowerAndRangeList must keep the dead foodsource")
 	}
-	// [FRNG] reads the dead foodsources: NetLogo runtime error, go-Bumble-BEEHAVE panics
+	// [FRNG] reads the dead foodsources: NetLogo runtime error, GO-BumbleBEEHAVE panics
 	founder := newColonyFounder(w, rand.New(ecs.GetResource[resource.Rand](w)))
 	expectPanic(t, "FoodsourcesInFlowerAndRangeProc after a crop rotation", func() { founder.FoodsourcesInFlowerAndRangeProc(col) })
 

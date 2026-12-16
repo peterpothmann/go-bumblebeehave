@@ -123,7 +123,7 @@ func TestParametersImport(t *testing.T) {
 }
 
 func TestParametersMissingFile(t *testing.T) {
-	// NetLogo loads _SYSTEM_Parameters.csv instead [RPAR-01]. go-Bumble-BEEHAVE stops, so that a wrong path does not run
+	// NetLogo loads _SYSTEM_Parameters.csv instead [RPAR-01]. GO-BumbleBEEHAVE stops, so that a wrong path does not run
 	// silently with other parameters.
 	dir := inputDir(t)
 	c := parse(t, "-p", filepath.Join(dir, "missing_Parameters.csv"), "-d", dir)

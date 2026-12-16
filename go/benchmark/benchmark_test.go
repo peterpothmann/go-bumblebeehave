@@ -18,7 +18,7 @@ const (
 	javaEnv    = "BENCHMARK_JAVA"            // Java version that ran NetLogo, for the report
 )
 
-// TestCompareWithNetLogo runs go-Bumble-BEEHAVE with the seeds and days of the NetLogo experiment and writes the report.
+// TestCompareWithNetLogo runs GO-BumbleBEEHAVE with the seeds and days of the NetLogo experiment and writes the report.
 // Skipped unless the CI (or a user) sets the environment above, so that `go test ./...` does not time anything.
 func TestCompareWithNetLogo(t *testing.T) {
 	tablePath, consolePath, reportPath := os.Getenv(tableEnv), os.Getenv(consoleEnv), os.Getenv(reportEnv)

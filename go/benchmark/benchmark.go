@@ -1,5 +1,5 @@
-// Package benchmark compares the run time of go-Bumble-BEEHAVE with NetLogo on the example farm. NetLogo runs the experiment
-// netlogo.xml (run_netlogo.sh), go-Bumble-BEEHAVE runs the same seeds and days, and the report shows both. See README.md.
+// Package benchmark compares the run time of GO-BumbleBEEHAVE with NetLogo on the example farm. NetLogo runs the experiment
+// netlogo.xml (run_netlogo.sh), GO-BumbleBEEHAVE runs the same seeds and days, and the report shows both. See README.md.
 package benchmark
 
 import (

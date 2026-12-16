@@ -1,6 +1,6 @@
-"""Draws the go-Bumble-BEEHAVE logo as SVG, for dark backgrounds (go-bumblebeehave-logo-dark.svg).
+"""Draws the GO-BumbleBEEHAVE logo as SVG, for dark backgrounds (go-bumblebeehave-logo-dark.svg).
 
-The logo is the word mark only, set in Go Bold: "go-" in Go blue, the model name Bumble-BEEHAVE in honey.
+The logo is the word mark only, set in Go Bold: "GO-" in Go blue, "BumbleBEEHAVE" in honey.
 (An icon with nest, foraging range, flower patches and a bumblebee was drawn up to commit 8bff9eb.)
 
 Usage:  python make_logo.py [--font path/to/Go-Bold.ttf]
@@ -56,10 +56,10 @@ def logo(font):
     ascent, descent = font["hhea"].ascent * s, -font["hhea"].descent * s
     baseline = MARGIN + ascent
     height = math.ceil(baseline + descent + MARGIN)
-    text, end = word_mark(font, "go-Bumble-BEEHAVE", MARGIN, baseline, SIZE, [GO_BLUE] * 3 + [HONEY] * 14)
+    text, end = word_mark(font, "GO-BumbleBEEHAVE", MARGIN, baseline, SIZE, [GO_BLUE] * 3 + [HONEY] * 13)
     width = math.ceil(end + MARGIN)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">
-  <title>go-Bumble-BEEHAVE</title>
+  <title>GO-BumbleBEEHAVE</title>
   {text}
 </svg>
 '''

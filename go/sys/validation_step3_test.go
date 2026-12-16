@@ -67,7 +67,7 @@ func TestValidationStep3AgainstNetLogo(t *testing.T) {
 	}
 	const runs, steps = 100, 250
 
-	// go-Bumble-BEEHAVE: values[metric][step][run]
+	// GO-BumbleBEEHAVE: values[metric][step][run]
 	values := map[string][][]float64{}
 	record := func(step int, m map[string]float64) {
 		for _, name := range []string{"foodsources", "masterpatches", "nestsites", "nestsite_area", "colonies_founded",
@@ -114,18 +114,18 @@ func TestValidationStep3AgainstNetLogo(t *testing.T) {
 			median := validation.Median(values[c.metric][step])
 			medians, bands = append(medians, median), append(bands, q)
 			if median < q.Q05 || median > q.Q95 {
-				outside = append(outside, fmt.Sprintf("step %d: go-Bumble-BEEHAVE median %.4g, NetLogo 5-95 %% [%.4g, %.4g]", step, median, q.Q05, q.Q95))
+				outside = append(outside, fmt.Sprintf("step %d: GO-BumbleBEEHAVE median %.4g, NetLogo 5-95 %% [%.4g, %.4g]", step, median, q.Q05, q.Q95))
 			}
 		}
 		final := reference[validation.Key{Step: last, Metric: c.metric}]
 		goBumblebeehave := validation.Median(values[c.metric][last])
-		t.Logf("%-20s step %3d: go-Bumble-BEEHAVE median %10.4g | NetLogo median %10.4g [%.4g, %.4g]",
+		t.Logf("%-20s step %3d: GO-BumbleBEEHAVE median %10.4g | NetLogo median %10.4g [%.4g, %.4g]",
 			c.metric, last, goBumblebeehave, final.Q50, final.Q05, final.Q95)
 		rows = append(rows, validation.ReportRow{Metric: c.metric, Steps: last + 1, Within: last + 1 - len(outside),
 			Step: last, GoBumblebeehave: goBumblebeehave, NetLogo: final,
 			Medians: medians, Bands: bands})
 		if len(outside) > 0 {
-			failures = append(failures, fmt.Sprintf("%s: go-Bumble-BEEHAVE median outside the NetLogo 5-95 %% band at %d of %d steps, e.g. %s",
+			failures = append(failures, fmt.Sprintf("%s: GO-BumbleBEEHAVE median outside the NetLogo 5-95 %% band at %d of %d steps, e.g. %s",
 				c.metric, len(outside), last+1, outside[0]))
 		}
 	}

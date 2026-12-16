@@ -42,7 +42,7 @@ func (d *beeDeath) DieProc(w *ecs.World, e ecs.Entity, causeOfDeath string) {
 
 // colonyDeath removes colonies from the world [DIE-02].
 //
-// NetLogo turns a dead colony into a deadCol. go-Bumble-BEEHAVE records its data and deletes the entity (decision E in
+// NetLogo turns a dead colony into a deadCol. GO-BumbleBEEHAVE records its data and deletes the entity (decision E in
 // trans/data-model.md, finding 9, see trans/netlogo-findings.md#finding-9). The colony must have no bees left:
 // NetLogo calls DieProc for a colony only in [UCOL-11], when no bee has its colonyID.
 // Must not be called while a query is open.

@@ -36,13 +36,13 @@ func WriteReport(path string, r Report) error {
 func (r Report) Markdown() string {
 	var b strings.Builder
 	n := r.NetLogo
-	fmt.Fprintf(&b, "# Run time of go-Bumble-BEEHAVE and NetLogo\n\n"+
+	fmt.Fprintf(&b, "# Run time of GO-BumbleBEEHAVE and NetLogo\n\n"+
 		"The example farm with %d seeds, %d days each, %d runs at the same time in both models. NetLogo 5.3.1 runs "+
 		"headless with BehaviorSpace and the GUI switches off. Setup is the time of NetLogo's Setup and of the "+
-		"go-Bumble-BEEHAVE setup, including reading the input files. The days are timed separately, without output during the "+
+		"GO-BumbleBEEHAVE setup, including reading the input files. The days are timed separately, without output during the "+
 		"run. Details: go/benchmark/README.md.\n\n", len(n.Runs), n.Days, r.Threads)
 
-	b.WriteString("| | NetLogo median (min-max) | go-Bumble-BEEHAVE median (min-max) | NetLogo / go-Bumble-BEEHAVE |\n" +
+	b.WriteString("| | NetLogo median (min-max) | GO-BumbleBEEHAVE median (min-max) | NetLogo / GO-BumbleBEEHAVE |\n" +
 		"| --- | ---: | ---: | ---: |\n")
 	setup := func(run Run) time.Duration { return run.Setup }
 	days := func(run Run) time.Duration { return run.Days }
@@ -59,8 +59,8 @@ func (r Report) Markdown() string {
 
 	b.WriteString("\n## Runs\n\nThe runs of both models with the same seed are not the same run: NetLogo's random " +
 		"numbers cannot be reproduced in Go. The colonies founded show that both did a comparable amount of work.\n\n" +
-		"| Run | Seed | NetLogo setup | NetLogo days | NetLogo colonies founded | go-Bumble-BEEHAVE setup | go-Bumble-BEEHAVE days | " +
-		"go-Bumble-BEEHAVE colonies founded |\n| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n")
+		"| Run | Seed | NetLogo setup | NetLogo days | NetLogo colonies founded | GO-BumbleBEEHAVE setup | GO-BumbleBEEHAVE days | " +
+		"GO-BumbleBEEHAVE colonies founded |\n| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n")
 	for i, nl := range n.Runs {
 		gb := r.GoBumblebeehave[i]
 		fmt.Fprintf(&b, "| %d | %g | %s | %s | %g | %s | %s | %g |\n", nl.Number, nl.Seed,

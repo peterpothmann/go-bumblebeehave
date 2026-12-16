@@ -15,7 +15,7 @@ import (
 // Sets the daily totals (globals.DailyOutput). TotalHibernatingQueens, TotalQueens and TotalMales are read by
 // UpdateSeasonalEvents on the next morning [SEAS-02], [SEAS-03]. Initialize runs it once in Setup [INIT-12].
 // NetLogo runs it inside with-local-randomness with random-seed ticks: nothing here changes the random numbers of
-// the model, and go-Bumble-BEEHAVE draws none.
+// the model, and GO-BumbleBEEHAVE draws none.
 // Not translated: plots (PlottingProc) and weather signs [OUT-03], GUI only.
 //
 // NetLogo: OutputDailyProc, TotalMapAreaREP.
@@ -120,7 +120,7 @@ func (s *OutputDaily) Finalize(w *ecs.World) {}
 // world [AREA]. Output only. SIMPLIFY: not needed for the model.
 func (s *OutputDaily) TotalMapAreaREP() float64 {
 	// [AREA-01] max-one-of / min-one-of choose randomly among ties (with the local random seed of OutputDailyProc).
-	// go-Bumble-BEEHAVE takes the first one in storage order. Tied foodsources share the coordinate, but their radius_m can
+	// GO-BumbleBEEHAVE takes the first one in storage order. Tied foodsources share the coordinate, but their radius_m can
 	// differ, so the area can differ from NetLogo's in that case.
 	type source struct{ x, y, r float64 }
 	var top, bottom, right, left source

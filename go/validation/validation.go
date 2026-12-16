@@ -1,4 +1,4 @@
-// Package validation holds the results of NetLogo reference runs and helpers to compare go-Bumble-BEEHAVE with them.
+// Package validation holds the results of NetLogo reference runs and helpers to compare GO-BumbleBEEHAVE with them.
 //
 // The folder holds everything of the comparison with NetLogo: the BehaviorSpace experiments (experiments/), the
 // scripts that run NetLogo and aggregate its output (scripts/), the NetLogo reference data (reference/, embedded in
